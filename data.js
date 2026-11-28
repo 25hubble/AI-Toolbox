@@ -66,6 +66,65 @@ window.DASHBOARD_DATA = {
   ],
   entries: [
     {
+      "id": "haru-4b-bidirectional-voice-model-2026",
+      "categoryId": "onprem",
+      "moduleTag": "OPEN FULL-DUPLEX VOICE MODEL",
+      "title": "HARU-4B: 로컬에서 돌리는 소형 양방향(Full-Duplex) 음성 모델",
+      "subtitle": "Qwen 3.5 4B 기반 Apache 2.0 오픈 모델 Haru가 연속 벡터 오디오와 단일 MLP 헤드로 동시 청취·발화를 구현해, 워키토키식 STT→LLM→TTS 파이프라인의 대안을 제시한다.",
+      "tags": [
+            "HARU-4B",
+            "Full-Duplex",
+            "BiDi Voice",
+            "Qwen 3.5",
+            "VibeVoice Tokenizer",
+            "Moshi",
+            "speech.cpp",
+            "GGUF",
+            "vLLM Omni",
+            "MLX",
+            "Apache 2.0",
+            "Classifier-Free Guidance"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=rOOG2O3GrpE",
+      "videoId": "rOOG2O3GrpE",
+      "channel": "Sam Witteveen",
+      "duration": "12:15",
+      "refDate": "2026-11-28",
+      "takeaway": "Haru-4B는 텍스트 LLM(Qwen 3.5 4B)을 연속 오디오 벡터와 경량 MLP 헤드로 확장해 '듣기와 말하기를 동시에' 하는 양방향 음성 모델을 Apache 2.0으로 로컬에서 돌릴 수 있게 했다. 다만 base 모델이라 파인튜닝과 양자화·guidance 튜닝이 필수다.",
+      "box1": {
+            "title": "1 · 문제 정의: 워키토키형 파이프라인과 폐쇄형 BiDi 모델의 한계",
+            "html": "<p>Gemini Live, ChatGPT 음성 모드처럼 말을 끊고 방향을 바꿔도 자연스럽게 따라오는 경험은 <b>양방향(BiDi, full-duplex) 모델</b>이 청취와 발화를 동시에 수행하기 때문에 가능하다. 사용자들이 앱에 가장 원하는 경험이지만, 이런 모델은 대부분 <b>폐쇄형 API</b>라서 로컬 실행·파인튜닝이 불가능하고 API 비용도 부담이다.</p><p>대다수 개발자가 만드는 음성 에이전트는 <b>STT → LLM → TTS</b> 다단 파이프라인이다. 동작은 하지만 '말하고, 멈추고, 기다리고, 상대가 말하는' 워키토키 같은 경험이 되고, 응답 도중 끼어들면 동작하지 않거나 메모리(문맥) 문제가 생기기 쉽다.</p><p>선행 오픈 대안은 Kyutai의 <b>Moshi</b>였다. 청취·발화를 동시에 하는 최초의 오픈 모델이지만 제품화에는 한계가 뚜렷했다.</p><ul><li>영어 전용, 고정된 합성 음성 2종</li><li>파인튜닝 자유도가 낮음</li><li>로컬 실행에 약 24GB GPU 메모리 필요</li><li>긴 대화에서 맥락을 잃는 경향</li></ul><p>일본 기업 Higurashi가 약 2주 전 공개한 <b>Haru 4B</b>는 한 모델이 동시에 듣고 말하며, 다국어를 지원하고, 사용자 레퍼런스 음성을 받을 수 있고, Mac에서도 돌릴 수 있는 <b>Apache 2.0</b> 오픈 모델이다. 공개 후 2주 만에 포팅·양자화·파인튜닝 커뮤니티 작업이 이미 나오고 있다.</p>"
+      },
+      "box2": {
+            "title": "2 · 아키텍처: Moshi와의 3가지 설계 차이",
+            "html": "<p>Haru는 Moshi 파인튜닝이 아니라 <b>새로 설계된 모델</b>이다. 텍스트 LLM <b>Qwen 3.5 4B</b>를 백본으로 쓰며, 오디오 모듈을 더하면 체크포인트는 4B보다 5B에 가깝다. 40M시간 이상의 오디오, 160개 이상 언어로 사전학습했고 영어·일본어·중국어·한국어 등 9개 주요 언어 지원을 표방한다. 매 순간 '계속 들을지, 끼어들지, 맞장구만 칠지'를 모델이 스스로 결정한다.</p><table class=\"matrix-table\"><thead><tr><th>항목</th><th>Moshi</th><th>Haru 4B</th></tr></thead><tbody><tr><td>오디오 표현</td><td>Mimi 코덱의 이산 토큰, 프레임당 codebook 스택, 약 12.5 fps</td><td>Microsoft VibeVoice acoustic tokenizer의 연속 벡터, 프레임당 64차원, 약 7.5 fps</td></tr><tr><td>오디오 생성</td><td>depth transformer가 프레임당 codebook 스택을 예측</td><td>depth transformer 제거, 4층 MLP 헤드가 프레임을 단일 스텝에 생성</td></tr><tr><td>백본 LLM</td><td>Kyutai Helium (영어 중심)</td><td>Qwen 3.5 4B (처음부터 다국어, 언어 표현력 우수)</td></tr></tbody></table><p>핵심은 오디오를 이산 토큰이 아닌 <b>연속 벡터</b>로 다루고 생성 경로를 단순화해, 기존 텍스트 LLM 위에 얇은 오디오 계층만 얹어도 full-duplex가 가능하다는 점이다. 단, Haru는 <b>base 모델</b>이다. 완성된 어시스턴트가 아니라 연구와 파인튜닝의 출발점으로 공개되었다.</p>"
+      },
+      "box3": {
+            "title": "3 · 실무 배포: 서빙 옵션, 양자화 한계, CFG 데모 교훈",
+            "html": "<p><b>실행 옵션</b>은 공식 레포 기준 3가지다: (1) 웹 데모가 포함된 PyTorch 버전(공식 GPU 요구량 약 12GB, 실사용은 더 필요할 가능성), (2) 네이티브 Mac 앱용 MLX 버전, (3) 서빙용 vLLM Omni 플러그인. Hugging Face 데모와 일본 전화번호 데모도 있다. 가장 인기 있는 방식은 공식 레포가 아니라 커뮤니티의 <b>speech.cpp GGUF 양자화</b>이며, llama.cpp·LM Studio·Ollama에서는 로드되지 않고 speech.cpp 전용이다.</p><ul><li><b>양자화 하한선은 8-bit</b>: 그 아래로 내리면 모델이 무너지고, 4-bit는 구두점이 이상해지고 불필요한 문자가 섞인다. 부분별 가변 비트 양자화(dynamic quantization)가 나올 것으로 전망된다.</li><li><b>Classifier-Free Guidance(CFG)</b>: 약 15초 레퍼런스 음성으로 Westworld의 Ford 캐릭터를 재현한 데모에서, guidance를 높이면 목소리는 원본에 가까워지지만 대화의 맥락 유지력이 떨어졌다. 낮추면 자연스럽지만 목소리 유사도가 낮고 응답이 불안정했다(데모에서는 루마니아어가 튀어나오기도 함). 즉 음색 유사도와 대화 일관성은 <b>트레이드오프</b>다.</li><li>캐릭터 설정(언어, 이름, 성별, 백채널 허용 여부, 페르소나)을 프롬프트로 정의해 제어한다.</li></ul><p><b>결론</b>: 모델 완성도보다 '로컬에서 돌릴 수 있는 양질의 양방향 음성 모델'이 나왔다는 점과 커뮤니티의 빠른 채택이 핵심이다. 실무에서는 (a) 도메인 파인튜닝, (b) 8-bit 이상 양자화 기준 설정, (c) CFG 값 튜닝을 필수 체크리스트로 삼고, 폐쇄망·온프레미스 음성 에이전트의 현실적 후보로 평가할 수 있다.</p>"
+      },
+      "en": {
+            "title": "HARU-4B: A Small Full-Duplex (Bidirectional) Voice Model You Can Run Locally",
+            "subtitle": "Haru, an Apache 2.0 open model built on Qwen 3.5 4B, listens and speaks at the same time using continuous audio vectors and a single MLP head, offering an alternative to walkie-talkie STT→LLM→TTS pipelines.",
+            "moduleTag": "OPEN FULL-DUPLEX VOICE MODEL",
+            "takeaway": "Haru-4B extends a text LLM (Qwen 3.5 4B) with continuous audio vectors and a lightweight MLP head to deliver a locally runnable, Apache 2.0 bidirectional voice model that listens and speaks simultaneously. But it is a base model, so fine-tuning, quantization limits and guidance tuning are essential.",
+            "box1": {
+                  "title": "1 · Problem: Walkie-Talkie Pipelines and the Limits of Closed BiDi Models",
+                  "html": "<p>The experience of Gemini Live or ChatGPT voice mode, where you can interrupt and change direction and the model follows naturally, is possible because <b>bidirectional (BiDi, full-duplex) models</b> listen and speak at the same time. It is the experience most users want in apps, but these models are mostly <b>closed APIs</b>, so they cannot be run locally or fine-tuned, and API costs are significant.</p><p>Most developers build voice agents as a multi-stage <b>STT → LLM → TTS</b> pipeline. It works, but feels like a walkie-talkie: you talk, stop, wait, then it talks. Interrupting mid-response often fails or causes memory (context) problems.</p><p>The prior open alternative was Kyutai's <b>Moshi</b>. It was the first open model to listen and talk simultaneously, but hit clear limits for products:</p><ul><li>English only, two fixed synthetic voices</li><li>Limited fine-tuning flexibility</li><li>About 24GB of GPU memory to run locally</li><li>Tends to lose the thread in longer conversations</li></ul><p><b>Haru 4B</b>, released about two weeks ago by Japanese company Higurashi, is an <b>Apache 2.0</b> open model: one model that listens and speaks at once, is multilingual, accepts a user reference voice, and can run on a Mac. Within two weeks of release, community ports, quantizations and fine-tunes are already appearing.</p>"
+            },
+            "box2": {
+                  "title": "2 · Architecture: Three Design Differences from Moshi",
+                  "html": "<p>Haru is <b>a fresh design</b>, not a Moshi fine-tune. It uses the text LLM <b>Qwen 3.5 4B</b> as its backbone; with the audio components the checkpoint is closer to 5B than 4B. It was pre-trained on over 40M hours of audio across more than 160 languages, with nine main languages claimed as supported, including English, Japanese, Chinese and Korean. Moment to moment, the model decides whether to keep listening, jump in, or just give a backchannel acknowledgment.</p><table class=\"matrix-table\"><thead><tr><th>Item</th><th>Moshi</th><th>Haru 4B</th></tr></thead><tbody><tr><td>Audio representation</td><td>Discrete tokens from the Mimi codec, a codebook stack per frame, about 12.5 fps</td><td>Continuous vectors from Microsoft's VibeVoice acoustic tokenizer, 64 dimensions per frame, about 7.5 fps</td></tr><tr><td>Audio generation</td><td>A depth transformer predicts the codebook stack per frame</td><td>Depth transformer dropped; a 4-layer MLP head produces each frame in a single step</td></tr><tr><td>Backbone LLM</td><td>Kyutai Helium (English-centric)</td><td>Qwen 3.5 4B (multilingual from the start, better language representations)</td></tr></tbody></table><p>The key is treating audio as <b>continuous vectors</b> rather than discrete tokens and simplifying the generation path, so a thin audio layer on top of an existing text LLM is enough for full-duplex. However, Haru is a <b>base model</b>: released as a starting point for research and fine-tuning, not as a polished assistant.</p>"
+            },
+            "box3": {
+                  "title": "3 · Deployment: Serving Options, Quantization Limits, and CFG Lessons",
+                  "html": "<p>The official repo offers <b>three ways to run it</b>: (1) a PyTorch version with a web demo (officially about 12GB of GPU, likely more in practice), (2) an MLX version with a native Mac app, and (3) a vLLM Omni plugin for serving. There is also a Hugging Face demo and a Japanese phone-number demo. The most popular route is not the official repo but the community <b>speech.cpp GGUF quantization</b>, which does not load in llama.cpp, LM Studio or Ollama and requires speech.cpp.</p><ul><li><b>8-bit is the practical floor</b>: going lower makes the model fall apart, and 4-bit shows odd punctuation and extra characters. A dynamically quantized version with different bit widths per component is expected.</li><li><b>Classifier-Free Guidance (CFG)</b>: in a demo recreating Ford from Westworld with a roughly 15-second reference clip, higher guidance made the voice closer to the original but the model lost its train of thought. Lower guidance was more natural but sounded less like the target and responses were less stable (Romanian even slipped out in the demo). Voice similarity and conversational coherence are a <b>trade-off</b>.</li><li>Character settings (language, name, gender, whether backchannels/interruptions are allowed, persona) are defined via prompts.</li></ul><p><b>Conclusion</b>: the point is less the model's polish than that a good locally runnable bidirectional voice model now exists and the community adopted it quickly. In practice, treat (a) domain fine-tuning, (b) an 8-bit-or-higher quantization floor, and (c) CFG tuning as a mandatory checklist, and consider it a realistic candidate for air-gapped and on-prem voice agents.</p>"
+            }
+      },
+      "addedDate": "2026-11-28"
+},
+
+    {
       "id": "inkling-2-mini-loop-transformer-local-moe-2026",
       "categoryId": "onprem",
       "moduleTag": "LOCAL INFERENCE · LOOP TRANSFORMER MOE",
