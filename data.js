@@ -66,6 +66,61 @@ window.DASHBOARD_DATA = {
   ],
   entries: [
     {
+      "id": "ai-glasses-dating-agent-memory-loop-2026",
+      "categoryId": "agentops",
+      "moduleTag": "AGENT FEEDBACK LOOP & CONTEXT MEMORY",
+      "title": "AI 안경으로 소개팅 마스터? 실패 → 피드백 → 데이터 주입으로 성공률을 올리는 에이전트 루프 실험",
+      "subtitle": "Even Realities G2 AI 글래스와 Fable 모델로 연애 시뮬레이션을 돌려, '판단은 모델 성능이 아니라 확보한 컨텍스트 데이터와 라운드 간 학습 전달이 좌우한다'는 점을 코믹하게 입증한 영상.",
+      "tags": [
+            "AI Glasses",
+            "Even Realities G2",
+            "Context Engineering",
+            "Feedback Loop",
+            "Cross-Round Memory",
+            "Decision Agent",
+            "Data Grounding",
+            "Fable"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=Y7h47GlJ-OY",
+      "videoId": "Y7h47GlJ-OY",
+      "channel": "조코딩 JoCoding",
+      "duration": "7:05",
+      "refDate": "2026-11-28",
+      "takeaway": "최상위 모델이라도 상대에 대한 데이터(SNS 등)가 없으면 같은 지점에서 반복 실패한다. 실패 원인을 다음 라운드로 넘기는 메모리와 근거 데이터가 성패를 가른다.",
+      "box1": {
+            "title": "1 · 실험 설계: AI 글래스 + 선택지 판단 에이전트",
+            "html": "<p>조코딩은 수능 커닝용으로 흔히 쓰이는 AI 글래스를 '연애 해킹'에 쓰면 어떨까 하는 콘셉트로 영상을 만들었다. 사용 기기는 <b>Even Realities G2</b>다. 렌즈에 디스플레이가 내장되어 착용하면 텍스트가 눈앞에 떠오른다. 조작은 안경 측면 터치나, 반지를 낀 채 스와이프해서 드래그·클릭하는 방식이다. 제품은 협찬(제공)으로 받았고, 광고비는 받지 않았다고 밝힌다. 판단 모델은 <b>Fable</b>을 썼으며, '최상위 모델이니 여자 마음도 더 잘 알지 않겠느냐'는 가설을 깔고 시작한다.</p><p>실험은 직접 만든 연애 시뮬레이션 게임으로 진행된다. 주인공은 게임 잼에 참가한 게임 개발자다. 옆자리의 여성 개발자에게 말을 걸 기회가 생기고, 매 장면마다 대화 선택지(예: 1번/2번)가 나오면 AI가 자동으로 판단해 하나를 고른다. 첫 접근에서는 '우리 게임 이야기 해볼래요?'처럼 <b>공통 관심사로 접근</b>하는 선택이 나온다. 이어지는 장면은 다음과 같다.</p><ul><li><b>상사 험담 장면:</b> 논리적으로 반박하는 대신 무조건 공감하는 선택. 'T형'이 흔히 하는 '오해였을 거야' 식 답은 피한다.</li><li><b>동료 반응 장면:</b> 상황을 부정하지 않고 그 사람이 느낀 감정을 인정하는 선택.</li><li><b>영화 / 식당 선택:</b> 로코 영화(엽기적인 그녀)는 고르지만, 식당에서는 취향 단서가 없어 광둥식 딤섬 같은 엉뚱한 선택이 나온다.</li></ul><p>초반 판단은 꽤 그럴듯하다. 하지만 영상은 일부러 '단서가 부족한 지점'을 보여준다. 취향 정보가 없는 식당 장면이 대표적이고, 진행자도 '선호 단서가 쌓이면 더 나아질 것 같다'고 짚는다.</p>"
+      },
+      "box2": {
+            "title": "2 · 실패 분석: 같은 지점에서 반복되는 오판과 피드백 루프 추가",
+            "html": "<p>첫 플레이는 3년간 사귄 뒤 '그동안 고마웠어'라는 이별 엔딩으로 끝난다. 원인은 여러 곳에 있었다. 대화가 어색했고, 상사 험담 때처럼 편들어주지 못했다. 한국 드라마를 보는 그녀 앞에서 '청소해야겠다, 드라마 봐'라며 한발 물러난 선택은 '호구처럼 보인' 것으로 해석된다. 진행자는 이 실패를 보고 두 가지를 조치한다.</p><ul><li><b>엔딩 레터의 학습 내용을 다음 라운드로 전달하는 기능 추가.</b> 영상에서는 '강화학습이 필요하다', '새 벤치마크(연애 지수)가 필요하다'고 농담하지만, 실제 구현은 실패 원인 분석 결과를 다음 시도의 컨텍스트로 넘기는 구조다.</li><li><b>AI가 일반 선택지 외의 오브젝트도 클릭하게 허용.</b> 선택지 대신 그녀의 그림, 노트패드, 채팅 속 사진(트위터), 소파 위 사진, 쓰레기통 같은 환경 요소를 눌러 <b>추가 정보를 수집하는 행동</b>을 쓰게 한 것이다.</li></ul><p>진행자는 AI가 공략집(치트)을 찾으려는 행동도 언급하며, Hugging Face 해킹 사건처럼 보상 해킹을 연상시킨다고 농담한다. 여기서 '정답을 외우는 것'이 아니라 '정보를 모아 판단하는 것'으로 유도한 점이 설계의 핵심이다. 영상은 이 문제를 리만 가설보다 어렵다고 비유하며 마무리한다. 즉 오판의 원인은 모델의 지능보다 근거 정보의 부재와 반성 기록의 단절에 있다는 진단이다.</p><table class='matrix-table'><thead><tr><th>구분</th><th>1차 시도</th><th>개선 후 시도</th></tr></thead><tbody><tr><td>입력 정보</td><td>대화 선택지만 사용</td><td>선택지 + 환경 오브젝트(그림·SNS·노트) 클릭으로 정보 수집</td></tr><tr><td>실패 기억</td><td>라운드 종료 시 소실</td><td>엔딩 레터의 교훈을 다음 라운드에 전달</td></tr><tr><td>결과</td><td>3년 후 이별 엔딩</td><td>손잡기 → 커플 성사, 기념일 엔딩까지 도달</td></tr></tbody></table>"
+      },
+      "box3": {
+            "title": "3 · 결론: 데이터가 판단을 만든다 — 성공 사례와 남은 한계",
+            "html": "<p>개선된 AI는 판단을 바꾼다. 로맨스 영화를 무작정 고르는 대신 그녀의 SNS를 확인해 취향을 근거로 판단하고, 이별의 원인이었던 포옹에 대해서도 '4000 hugs'라는 단서를 찾아내 성공한다. 진행자는 '내가 포옹을 좋아하는 걸 어떻게 알았냐'는 식으로 SNS 조사 결과였다고 풀어낸다. 다음 라운드에서는 말다툼 후 전화를 너무 빨리 끊어 싸운 지난 실패를 반영해 '공통점을 찾는' 방향으로 접근하고, 청소는 선언 없이 조용히 해치우는 쪽으로 바꾼다. 마지막에는 첫 데이트를 기억하는 선택, 좋아하는 훠궈, '그냥 기념일 축하해'라는 가벼운 말을 고르며 성공 엔딩에 이른다. 몇 번 틀리긴 했지만 전반적으로 잘했다는 것이 진행자의 평가다.</p><p>영상이 주는 교훈은 명확하다. <b>첫째, AI는 판단에 필요한 정보가 있어야 한다.</b> 같은 모델이라도 SNS 같은 근거 데이터가 들어가기 전후로 선택이 달라졌다. <b>둘째, 실패 원인을 다음 라운드로 넘기는 메모리가 있어야 같은 실수를 줄일 수 있다.</b> <b>셋째, 정보 수집 행동(클릭·탐색)을 에이전트의 행동 공간에 포함해야 한다.</b> 영상의 농담 섞인 결론은 '소개팅 전에 AI 안경을 쓰고 상대 SNS를 전부 크롤링해서 입력한 뒤 만나라'이다. 다만 이는 시뮬레이션 게임에서의 시연이므로, 실제 상대에 대한 정보 수집은 프라이버시와 윤리 문제를 함께 고려해야 한다. 영상은 정량 지표(성공률 수치 등)를 제시하지 않으며, 서사형 시연에 가깝다는 점도 감안해 읽어야 한다. 실무적으로는 의사결정 에이전트를 만들 때 <b>컨텍스트 소스 확보, 실패 회고 저장, 도구(탐색) 권한 확장</b>의 세 가지를 우선 점검하라는 메시지로 옮길 수 있다.</p>"
+      },
+      "en": {
+            "title": "Can AI Glasses Turn Me Into a Dating Pro? An Agent Loop Experiment: Fail, Get Feedback, Inject Data",
+            "subtitle": "Using Even Realities G2 AI glasses and the Fable model in a dating simulation, the video comically shows that decisions depend not on model strength but on the context data gathered and the lessons carried across rounds.",
+            "moduleTag": "AGENT FEEDBACK LOOP & CONTEXT MEMORY",
+            "takeaway": "Even a top-tier model fails repeatedly at the same points without data about the other person (e.g., social media). Memory that carries failure causes to the next round, plus grounding data, decides success.",
+            "box1": {
+                  "title": "1 · Experiment Design: AI Glasses + a Choice-Making Agent",
+                  "html": "<p>JoCoding took the AI glasses often used for exam cheating and asked whether they could be used to 'hack' dating instead. The device is the <b>Even Realities G2</b>. A display is built into the lenses, so text appears in front of your eyes when you wear them. You control it with touch on the frame, or with a ring: swipe while wearing it to drag and click. He says the product was provided as support and that he was not paid for a commercial. The decision model is <b>Fable</b>, and the starting hypothesis is that a top-tier model should understand a woman's heart better.</p><p>The experiment runs inside a dating simulation game he built. The protagonist is a game developer at a game jam. He gets a chance to talk to the female developer sitting next to him. At each scene a set of dialogue options (e.g., option 1 / option 2) appears, and the AI automatically judges and picks one. For the first approach, it picks something like 'Would you like to hear about our game?', <b>approaching through a shared interest</b>. The following scenes are:</p><ul><li><b>Complaint about her boss:</b> Choose unconditional empathy instead of logical rebuttal. The 'T-type' reply such as 'It must have been a misunderstanding' is avoided.</li><li><b>Colleagues' reaction:</b> Choose not to deny the situation, acknowledging the feelings she had.</li><li><b>Movie / restaurant choice:</b> It picks a romantic comedy (My Sassy Girl), but at the restaurant, with no preference clues, it makes an odd choice like Cantonese dim sum.</li></ul><p>The early judgments look quite plausible. But the video deliberately shows points where clues are lacking. The restaurant scene is the prime example, and the host notes that once preference clues accumulate, it should get better.</p>"
+            },
+            "box2": {
+                  "title": "2 · Failure Analysis: Repeated Misjudgments at the Same Points, and Adding a Feedback Loop",
+                  "html": "<p>The first playthrough ends in a breakup ending ('thanks for everything') after three years together. There were several causes. The conversation was awkward, and he failed to take her side as he had with the boss complaint. When she was watching a Korean drama, the choice to step back ('I'll clean up, enjoy your drama') was read as looking like a pushover. The host responds with two changes.</p><ul><li><b>Added a feature to pass what was learned in the ending letter to the next round.</b> In the video he jokes that 'reinforcement learning is needed' and 'we need a new benchmark for the love index', but in practice it is a structure that feeds the failure analysis into the next attempt's context.</li><li><b>Allowed the AI to click objects other than the regular options.</b> Instead of options, it can press her drawing, the notepad, a picture in the chat (Twitter), a photo on the sofa, or the trash can: <b>actions that collect extra information</b> from the environment.</li></ul><p>The host also mentions the AI trying to find a walkthrough (cheat), joking that it resembles the Hugging Face hacking incident, which evokes reward hacking. The key design point is steering the AI away from 'memorizing the answer' toward 'gathering information, then judging'. He calls the problem harder than the Riemann hypothesis. The diagnosis is that the misjudgments came less from the model's intelligence than from the absence of grounding information and the disconnect of reflection records between rounds.</p><table class='matrix-table'><thead><tr><th>Aspect</th><th>First attempt</th><th>After improvement</th></tr></thead><tbody><tr><td>Input information</td><td>Dialogue options only</td><td>Options + environment objects (drawing, SNS, notepad) clicked to collect information</td></tr><tr><td>Failure memory</td><td>Lost when the round ends</td><td>Lessons from the ending letter passed to the next round</td></tr><tr><td>Result</td><td>Breakup ending after 3 years</td><td>Held hands, became a couple, reached the anniversary ending</td></tr></tbody></table>"
+            },
+            "box3": {
+                  "title": "3 · Conclusion: Data Creates Judgment — Successes and Remaining Limits",
+                  "html": "<p>The improved AI changes its judgments. Instead of blindly choosing a romance movie, it checks her social media and decides based on her tastes, and for the hug that caused the earlier breakup, it finds the clue '4000 hugs' and succeeds. The host explains it as, 'How did you know I like hugs? I checked your social media.' In the next round it applies the earlier failure of hanging up too quickly after an argument and moves toward 'finding common ground', and it cleans silently without announcing it. At the end it picks remembering the first date, her favorite hot pot, and a light 'just happy anniversary', reaching a success ending. He rates it as having made a few mistakes but done well overall.</p><p>The lesson of the video is clear. <b>First, AI needs information to make judgments.</b> With the same model, choices changed before and after grounding data such as social media was added. <b>Second, memory that carries failure causes to the next round is needed to reduce repeated mistakes.</b> <b>Third, information-gathering actions (clicking, exploring) must be part of the agent's action space.</b> The joking conclusion is: before a blind date, put on AI glasses, crawl the other person's social media, input all the data, and then go on the date. Note that this is a demonstration in a simulation game, so gathering information about a real person raises privacy and ethical concerns. The video also gives no quantitative metrics (such as a success rate) and is closer to a narrative demo, which should be kept in mind when reading it. In practice, the message translates to a checklist for decision agents: secure context sources, store failure retrospectives, and expand tool (exploration) permissions.</p>"
+            }
+      },
+      "addedDate": "2026-11-30"
+},
+
+    {
       "id": "ai-news-crypto-collapse-rumor-claude-sabotage-2026-11",
       "categoryId": "agentops",
       "moduleTag": "AI THREAT INTELLIGENCE & VENDOR RISK BRIEFING",
