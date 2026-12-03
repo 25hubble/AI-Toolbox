@@ -66,6 +66,65 @@ window.DASHBOARD_DATA = {
   ],
   entries: [
     {
+      "id": "trelis-duplex-text-1-streaming-full-duplex-2026",
+      "categoryId": "finetuning",
+      "moduleTag": "FULL-DUPLEX POST-TRAINING BACKBONE",
+      "title": "Trelis Duplex Text 1: 스트리밍 풀듀플렉스 텍스트 모델의 구조와 학습법",
+      "subtitle": "Qwen3.5-4B를 바탕으로 발화자(caller)와 어시스턴트 두 채널의 토큰을 매 틱 번갈아 끼워 넣어 학습하고, OPD로 툴콜링을 끌어올린 2채널 연속 생성 텍스트 모델입니다.",
+      "tags": [
+            "Full-Duplex",
+            "Streaming LLM",
+            "Qwen3.5-4B",
+            "Token Interleaving",
+            "On-Policy Distillation",
+            "OPD",
+            "Tool Calling",
+            "Nemotron ASR",
+            "TTS Cascade",
+            "OpenYap",
+            "Full-Duplex-Bench",
+            "Hugging Face"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=2fxJQs_2GbI",
+      "videoId": "2fxJQs_2GbI",
+      "channel": "Trelis Research",
+      "duration": "8:21",
+      "refDate": "2026-12-03",
+      "takeaway": "풀듀플렉스 텍스트 모델은 두 트랙을 틱 단위로 한 시퀀스에 끼워 넣고(interleaving), SFT·KL로 대화성을 유지하면서 턴 기반 teacher로 OPD를 돌리면 툴콜링이 base 모델보다 좋아집니다. 다만 텍스트를 미리 앞서 생성하지 않기 때문에 TTS와 바로 연결하기는 어렵습니다. 그래서 이 모델의 진짜 가치는 음성 듀플렉스 모델을 학습시키는 백본이자 데이터 생성기라는 데 있습니다.",
+      "box1": {
+            "title": "1 · 모델 정의와 세 가지 활용처",
+            "html": "<p><b>Trelis Duplex Text 1</b>은 <b>스트리밍 풀듀플렉스 텍스트 모델</b>입니다. 일반 LLM처럼 '사용자 턴 → 모델 턴'을 주고받지 않습니다. <b>caller 채널과 assistant 채널</b> 두 개를 두고, 각 채널의 텍스트 토큰을 끊임없이 동시에 내보냅니다. 그래서 상대가 말하는 도중에 맞장구를 치거나 끼어드는 등 실제 대화처럼 겹치는 행동을 텍스트로 표현할 수 있습니다. 모델은 Hugging Face에 공개되어 있습니다.</p><h5>세 가지 활용처</h5><ul><li><b>보이스 cascade의 중간 LLM</b>: ASR(전사) → Duplex Text → TTS 파이프라인에서 대화를 맡는 LLM 자리에 둡니다.</li><li><b>풀듀플렉스 음성 모델의 백본</b>: 이 위에 음성을 추가로 학습시킵니다. 곧 나올 <b>Trelis Duplex 2</b>(voice in, voice out)가 이 백본 위에 만들어집니다.</li><li><b>대화 데이터 생성기</b>: 겹침·필러가 들어간 듀플렉스 대화 데이터를 합성합니다. 음성 모델을 on-policy로 학습시킬 때도 쓸 수 있습니다.</li></ul><h5>툴콜링 성능</h5><p>Trelis 내부의 에이전트 대화 벤치마크 기준으로, 이 모델의 툴콜링은 학습 출발점인 <b>base Qwen3.5-4B보다 높게</b> 나왔습니다. 듀플렉스로 구조를 바꾸면 툴 능력이 떨어질 것이라는 통념과 반대되는 결과입니다. 비결은 뒤에서 설명하는 OPD 단계입니다.</p><table class=\"matrix-table\"><tr><th>데모</th><th>구성</th><th>비고</th></tr><tr><td>Hugging Face Space</td><td>trelis.com API 호출 (API key 필요)</td><td>계정 남발을 막으려고 카드 등록이 필요합니다. 출력은 텍스트만 나옵니다.</td></tr><tr><td>Mac 로컬</td><td>Duplex Voice Loop repo → Nemotron streaming ASR → Duplex Text</td><td>음성 입력, 텍스트 출력. 예전 Voice Loop의 후속이며, Duplex 2 출시 때 업그레이드할 예정입니다.</td></tr></table><p>두 데모 모두 반품·교환 시나리오(주문번호 NW4821, 금 간 램프)로 진행되었습니다. 모델은 주문을 조회하고, 반품 가능 여부를 확인하고, 반품 또는 교환을 처리하는 흐름을 실시간으로 이어갔습니다.</p>"
+      },
+      "box2": {
+            "title": "2 · 학습 파이프라인: Interleaving + SFT + OPD",
+            "html": "<h5>① 백본과 데이터</h5><p>출발점은 <b>Qwen3.5 4B</b>입니다. 작지만 꽤 강한 모델입니다. 여기에 <b>OpenYap</b> 같은 듀플렉스 대화 음성 데이터를 학습시킵니다. 이 음성은 Trelis의 <b>다화자 전사 모델</b>로 텍스트화하는데, '음', '어' 같은 <b>필러(filler)까지 그대로 살려</b> 전사합니다. 대화형 모델을 학습시킬 때 필러는 꼭 필요한 신호이기 때문입니다.</p><h5>② 2트랙을 1시퀀스로: Interleaving</h5><p>듀플렉스는 턴 기반이 아니므로 데이터를 다시 짜야 합니다. 두 트랙이 있지만 실제로는 <b>한 채널 안에서 매 tick마다 트랙 A 토큰 → 트랙 B 토큰</b> 순서로 번갈아 끼워 넣습니다. 여기에 예전 <b>Meta 논문의 기법</b>을 더해, 한 tick 안에 텍스트 토큰을 여러 개 낼 수 있게 하고 tick이 끝났다는 표시로 <b>advance 토큰</b>을 내게 합니다.</p><ul><li>장점: 지나간 <b>모든 토큰(양쪽 트랙)에 일반 self-attention</b>을 걸 수 있습니다.</li><li>대안인 채널 간 cross-attention도 가능은 하지만, 결과적으로 tick 단위 interleaving과 거의 같아집니다. 그래서 더 단순한 interleaving을 택했습니다.</li></ul><h5>③ SFT → OPD(On-Policy Distillation)</h5><table class=\"matrix-table\"><tr><th>단계</th><th>손실/신호</th><th>목적</th></tr><tr><td>Post-training (SFT)</td><td>Cross-entropy / KL</td><td>대화 행동을 익히고, 원래 모델 분포에서 크게 벗어나지 않게 붙잡아 둡니다.</td></tr><tr><td>OPD</td><td>턴 기반 teacher가 내는 토큰 분포 쪽으로 student를 끌어당김</td><td>올바른 툴을 호출하도록 유도해 툴콜링 정확도를 높입니다.</td></tr></table><p>핵심은 <b>툴콜링을 잘하는 턴 기반 모델을 teacher로, 듀플렉스 모델을 student로</b> 두는 것입니다. student가 직접 생성한(on-policy) 궤적에 teacher가 피드백을 주는 방식입니다. 이렇게 하면 '대화성 유지(KL/CE)'와 '정확한 툴 호출 유인(OPD)'이라는 두 목표를 함께 잡을 수 있습니다. 최근 블로그에 소개된 <b>Duo 모델</b>도 같은 기법을 썼습니다.</p>"
+      },
+      "box3": {
+            "title": "3 · 한계, 실무 판단, 다음 단계",
+            "html": "<h5>TTS 연결이 어려운 이유</h5><p>일반 cascade에서는 LLM이 텍스트를 <b>훨씬 앞서 미리 생성</b>합니다. 그래서 streaming TTS가 안정적인 음성을 빨리 낼 만큼 텍스트가 미리 쌓입니다. 반면 스트리밍 text-to-text 듀플렉스 모델은 실시간 tick에 맞춰 토큰을 조금씩만 내보냅니다. TTS 입장에서는 앞을 내다볼 텍스트가 부족해지고, 표준 streaming TTS로는 깨끗한 결과가 나오지 않습니다. 발표자도 데모에 TTS를 붙여 봤지만 <b>제품으로 내놓을 만큼 매끄럽지 않았다</b>고 직접 인정했습니다.</p><table class=\"matrix-table\"><tr><th>사용 시나리오</th><th>적합도</th><th>판단</th></tr><tr><td>음성/텍스트 입력 → 텍스트 출력</td><td>높음</td><td>바로 쓸 수 있습니다 (Nemotron ASR + Duplex Text).</td></tr><tr><td>음성 입력 → 음성 출력 (TTS 직결)</td><td>낮음</td><td>TTS lookahead 부족으로 품질이 불안정합니다. Duplex 2(네이티브 음성)를 기다리는 편이 낫습니다.</td></tr><tr><td>듀플렉스 음성 모델 학습 백본</td><td>높음</td><td>이 모델의 핵심 가치입니다.</td></tr><tr><td>대화 데이터 합성 / on-policy 학습 데이터</td><td>높음</td><td>필러·겹침이 들어간 현실적인 대화를 만들 수 있습니다.</td></tr></table><h5>현재 한계</h5><ul><li><b>Reasoning 없음</b>: 단순하게 가려고 think 토큰을 아예 금지(ban)했습니다. 추론 가능한 버전은 나중에 낼 계획입니다.</li><li><b>Full-Duplex-Bench</b>: 점수가 나오기 시작했고 괜찮은 수준입니다. 이 위에 학습시킨 음성 모델도 성능이 잘 나오기 시작했습니다. 다만 thinking이 가능한 모델보다는 아직 뒤처집니다.</li></ul><h5>실무 시사점</h5><p>풀듀플렉스 음성 에이전트를 직접 만들려는 팀이라면 순서를 이렇게 잡는 것이 현실적입니다. ① 텍스트 단계에서 interleaving 포맷과 tick/advance 규약을 먼저 정합니다. ② SFT와 KL로 대화성을 확보합니다. ③ 기존 턴 기반 툴콜링 모델을 teacher로 OPD를 돌려 에이전트 능력을 되살립니다. ④ 그 위에 음성을 얹습니다. 그리고 다화자 전사에서 필러를 살리는 데이터 준비가 대화 자연스러움을 좌우합니다. API와 데이터 준비 서비스(화자 분리, 필러 포함 다화자 전사)는 trelis.com에서 제공합니다.</p>"
+      },
+      "en": {
+            "title": "Trelis Duplex Text 1: How a Streaming Full-Duplex Text Model Is Built and Trained",
+            "subtitle": "A two-channel model built on Qwen3.5-4B that generates caller and assistant tokens continuously, trained by interleaving both tracks tick by tick, with tool calling improved through OPD.",
+            "moduleTag": "FULL-DUPLEX POST-TRAINING BACKBONE",
+            "takeaway": "A full-duplex text model interleaves both tracks per tick into one sequence. If you keep it conversational with SFT/KL and run OPD from a turn-based teacher, its tool calling ends up better than the base model's. But because it doesn't generate text far ahead, it is hard to feed straight into TTS. Its real value is as a backbone for training voice duplex models and as a data generator.",
+            "box1": {
+                  "title": "1 · What the Model Is and Three Uses",
+                  "html": "<p><b>Trelis Duplex Text 1</b> is a <b>streaming full-duplex text model</b>. It doesn't work like a regular LLM that swaps 'user turn → model turn'. It has two channels, <b>caller and assistant</b>, and keeps emitting text tokens for both at the same time. This lets it express real-conversation overlap in text, such as backchanneling or cutting in while the other side is still talking. The model is available on Hugging Face.</p><h5>Three uses</h5><ul><li><b>Middle LLM in a voice cascade</b>: it sits in the conversational LLM slot of an ASR (transcription) → Duplex Text → TTS pipeline.</li><li><b>Backbone for full-duplex voice models</b>: voice is trained on top of it. The upcoming <b>Trelis Duplex 2</b> (voice in, voice out) is built on this backbone.</li><li><b>Conversation data generator</b>: it synthesizes duplex conversation data with overlaps and fillers, which can also be used for on-policy training of voice models.</li></ul><h5>Tool calling</h5><p>On Trelis internal agent-conversation benchmarks, the model's tool calling came out <b>higher than the base Qwen3.5-4B</b> it started from. That goes against the common assumption that switching to a duplex structure hurts tool ability. The reason is the OPD stage described below.</p><table class=\"matrix-table\"><tr><th>Demo</th><th>Setup</th><th>Notes</th></tr><tr><td>Hugging Face Space</td><td>Calls the trelis.com API (API key required)</td><td>A card on file is required to stop mass account creation. Output is text only.</td></tr><tr><td>Mac local</td><td>Duplex Voice Loop repo → Nemotron streaming ASR → Duplex Text</td><td>Voice in, text out. Follows the older Voice Loop and will be upgraded when Duplex 2 launches.</td></tr></table><p>Both demos ran a return/replacement scenario (order NW4821, cracked lamp). The model kept the flow going in real time: it looked up the order, checked whether it could be returned, and handled the return or replacement.</p>"
+            },
+            "box2": {
+                  "title": "2 · Training Pipeline: Interleaving + SFT + OPD",
+                  "html": "<h5>① Backbone and data</h5><p>The starting point is <b>Qwen3.5 4B</b>, a small but fairly strong model. It is trained on duplex conversation audio such as <b>OpenYap</b>. That audio is turned into text with Trelis's <b>multi-speaker transcription model</b>, which <b>keeps fillers</b> like 'um' and 'uh' in the transcript, because fillers are an essential signal when training conversational models.</p><h5>② Two tracks into one sequence: interleaving</h5><p>Duplex isn't turn-based, so the data has to be restructured. There are two tracks, but in practice <b>each tick places a track-A token, then a track-B token</b>, alternating within a single channel. On top of that, a technique from an earlier <b>Meta paper</b> lets the model emit several text tokens within one tick and output an <b>advance token</b> to mark that the tick is finished.</p><ul><li>Benefit: ordinary <b>self-attention can reach all previous tokens from both tracks</b>.</li><li>Cross-attention between channels would also work, but in the end it comes out nearly the same as tick-level interleaving, so the simpler interleaving approach was chosen.</li></ul><h5>③ SFT → OPD (On-Policy Distillation)</h5><table class=\"matrix-table\"><tr><th>Stage</th><th>Loss / signal</th><th>Purpose</th></tr><tr><td>Post-training (SFT)</td><td>Cross-entropy / KL</td><td>Learns conversational behavior and keeps the model from drifting far from its original distribution.</td></tr><tr><td>OPD</td><td>Pulls the student toward the token distribution of a turn-based teacher</td><td>Pushes it to call the correct tool, raising tool-calling accuracy.</td></tr></table><p>The key is to use <b>a turn-based model that is good at tool calling as the teacher and the duplex model as the student</b>. The teacher gives feedback on trajectories the student generated itself (on-policy). This handles two goals together: staying conversational (KL/CE) and an incentive to call the right tool (OPD). The <b>Duo model</b>, described in a recent blog post, uses the same technique.</p>"
+            },
+            "box3": {
+                  "title": "3 · Limits, Practical Calls, and Next Steps",
+                  "html": "<h5>Why TTS is hard to connect</h5><p>In a normal cascade the LLM generates text <b>far ahead</b>, so enough text builds up for streaming TTS to produce stable audio quickly. A streaming text-to-text duplex model only emits a few tokens at a time, in step with real-time ticks. TTS doesn't get enough text to look ahead, and standard streaming TTS doesn't give clean results. The presenter tried attaching TTS in the demo and openly said it <b>wasn't smooth enough to be a great product</b>.</p><table class=\"matrix-table\"><tr><th>Scenario</th><th>Fit</th><th>Assessment</th></tr><tr><td>Voice/text in → text out</td><td>High</td><td>Usable now (Nemotron ASR + Duplex Text).</td></tr><tr><td>Voice in → voice out (direct TTS)</td><td>Low</td><td>Quality is unstable because TTS lacks lookahead. Better to wait for Duplex 2 (native voice).</td></tr><tr><td>Backbone for training duplex voice models</td><td>High</td><td>This is the model's core value.</td></tr><tr><td>Conversation data synthesis / on-policy training data</td><td>High</td><td>Can produce realistic conversations with fillers and overlaps.</td></tr></table><h5>Current limits</h5><ul><li><b>No reasoning</b>: think tokens were banned outright to keep things simple. A reasoning-capable version is planned.</li><li><b>Full-Duplex-Bench</b>: it has started to score, at a reasonable level. Voice models trained on top of it are also starting to perform well, but they still trail models that can think.</li></ul><h5>Practical implications</h5><p>For a team building its own full-duplex voice agent, a realistic order is: ① settle the interleaving format and the tick/advance convention at the text stage first; ② get conversational behavior with SFT and KL; ③ run OPD with an existing turn-based tool-calling model as teacher to bring agent ability back; ④ add voice on top. Data preparation that keeps fillers in multi-speaker transcripts largely decides how natural the conversation sounds. The API and data preparation services (speaker splitting, multi-speaker transcription with fillers) are available at trelis.com.</p>"
+            }
+      },
+      "addedDate": "2026-12-03"
+},
+
+    {
       "id": "sd3-rectified-flow-mmdit-2026",
       "categoryId": "finetuning",
       "moduleTag": "GENERATIVE MODEL TRAINING RECIPE",
