@@ -66,6 +66,66 @@ window.DASHBOARD_DATA = {
   ],
   entries: [
     {
+      "id": "baidu-unlimited-svg-ocr-to-vector-2026",
+      "categoryId": "onprem",
+      "moduleTag": "VISION-TO-CODE LOCAL INFERENCE",
+      "title": "Unlimited SVG: OCR 모델이 이미지를 '편집 가능한 코드'로 다시 그린다",
+      "subtitle": "Baidu Ernie 팀이 DeepSeek OCR의 비전 토큰 압축을 뒤집어, 3B MoE(활성 0.5B) 모델로 CAD·도면·로고를 레이어별 편집 가능한 SVG로 로컬 GPU에서 생성한다.",
+      "tags": [
+            "Unlimited SVG",
+            "Baidu Ernie",
+            "DeepSeek OCR",
+            "Unlimited OCR",
+            "Vision Token Compression",
+            "Mixture of Experts",
+            "SVG Generation",
+            "Image-to-Code",
+            "vLLM",
+            "MIT License",
+            "CAD",
+            "Floor Plan",
+            "Local Inference"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=Fz2aDazr-B4",
+      "videoId": "Fz2aDazr-B4",
+      "channel": "Sam Witteveen",
+      "duration": "9:09",
+      "refDate": "2026-12-06",
+      "takeaway": "핵심은 SVG가 아니라 '짧은 비전 prefix + 값싼 sparse decoder' 구조다. 이미지를 1,024개 비전 토큰으로 압축하고 활성 0.5B MoE 디코더로 1만 토큰 이상의 구조화 코드를 빠르게 쓰면, 대형 프론티어 모델에서만 되던 image-to-code 작업을 소형 오픈 모델로 로컬에서 돌릴 수 있다.",
+      "box1": {
+            "title": "1 · 아키텍처: OCR 압축을 뒤집어 '그리는' 모델",
+            "html": "<p><b>Unlimited SVG</b>는 Baidu Ernie 팀이 공개한 image-to-SVG 모델입니다. 코드와 open weights 모두 <b>MIT 라이선스</b>이고, 총 파라미터는 약 <b>3B</b>, 토큰당 활성 파라미터는 약 <b>0.5B</b>인 MoE 구조입니다. 픽셀을 따라 그리는 tracer가 아니라 <b>DeepSeek OCR</b> 기반 OCR 모델입니다. 같은 계열로는 Baidu가 6월에 낸 <b>Unlimited OCR</b>이 있으며, 같은 모델 계열에 다른 작업을 맡긴 것으로 볼 수 있습니다.</p><p>DeepSeek OCR은 텍스트를 이미지로 저장하면 텍스트 토큰보다 적은 토큰으로 정확도 손실 없이 담을 수 있다는 점을 보여줬습니다. Unlimited SVG는 이 원리를 반대 방향으로 씁니다. 압축된 비전 토큰을 입력으로 받아 SVG 좌표, 선, 색, 레이어를 생성합니다. Baidu에 따르면 모델은 객체, 윤곽, 색, 객체 간 관계를 먼저 파악한 뒤 획 단위로 레이어에 다시 그립니다.</p><table class=\"matrix-table\"><tr><th>구간</th><th>구성</th><th>효과</th></tr><tr><td>입력 (Encoder)</td><td>DeepSeek OCR의 DeepEncoder, 2048×2048 입력 → 16,384 패치 → <b>1,024 vision tokens</b>로 압축</td><td>짧은 visual prefix. 압축 후에도 가는 선과 작은 글자가 살아남아 기술 도면에 적합</td></tr><tr><td>출력 (Decoder)</td><td>Mixture-of-Experts decoder (활성 약 0.5B)</td><td>필요한 expert만 선택해 높은 충실도를 유지하면서 1만 토큰 이상을 빠르게 생성</td></tr></table><p>정리하면 <b>짧은 비전 prefix와 값싼 디코더</b>의 조합 덕분에 이 작은 모델로도 이런 작업이 가능합니다.</p>"
+      },
+      "box2": {
+            "title": "2 · 왜 지금까지 어려웠나, 그리고 실측 결과",
+            "html": "<p>SVG는 결국 코드입니다. 단순한 로고는 수백 토큰이면 되지만 <b>평면도, 복잡한 일러스트, 디테일이 많은 만화</b>는 출력이 쉽게 <b>10,000 토큰</b>을 넘습니다. 대형 proprietary 모델이나 대형 dense 오픈 모델로 생성하면 토큰마다 느리고, 상용 API에서는 비용도 큽니다. Baidu는 지금까지 이 작업을 제대로 하려면 최상위 프론티어급 모델이 필요했다고 설명하며, 영상에서 다룬 오픈 LLM들의 결과도 들쭉날쭉했습니다. Unlimited SVG는 입력 압축과 sparse 디코딩으로 이 문제를 입력과 출력 양쪽에서 동시에 공략합니다.</p><p><b>검증 환경:</b> 작성자는 GB300에서 실행했지만 이 모델에는 과한 사양이고, 다양한 소비자용 GPU에서도 동작합니다. 다만 구형 카드에서는 문제가 생길 수 있습니다. 도면과 다이어그램에는 Baidu 권장값인 <b>temperature 0~0.3</b>을 사용했습니다. 자체 하네스 UI는 이미지 폴더를 받아 각 이미지를 정사각형으로 padding하고, SVG를 스트리밍하면서 실시간 렌더링합니다. 이 과정에서 <b>속도, 토큰 수, 유효한 XML인지</b>를 측정해 눈대중이 아닌 수치로 평가했습니다.</p><ul><li><b>Baidu 공식 갤러리:</b> 공식 SVG와 로컬 재생성 결과가 거의 같은 품질로 나왔습니다.</li><li><b>평면도와 CAD 도면</b>(대표 사용 사례): 결과가 깔끔하고, 치수와 글자가 실제 텍스트여서 클릭해 바로 수정할 수 있습니다. tracer 결과물이라면 손으로 다시 그려야 합니다.</li><li><b>사진과 복잡한 앱 화면:</b> 사실적으로 재현되지 않고 만화풍이나 손그림 같은 스타일로 나옵니다.</li><li><b>한계:</b> 공식 벤치마크와 기술 보고서는 아직 공개되지 않았고(곧 공개 예정), 학습 데이터 정보도 없습니다. 현재 평가 근거는 모델을 직접 돌린 결과뿐입니다.</li></ul>"
+      },
+      "box3": {
+            "title": "3 · 실무 도입 체크리스트와 전략적 의미",
+            "html": "<h5>운영 시 주의점</h5><ul><li><b>정사각형 padding 제거:</b> 모든 입력은 회색 띠가 붙은 정사각형으로 padding됩니다. 생성 후 <b>viewBox를 원본 이미지 영역으로 다시 잘라야</b> 합니다.</li><li><b>중복 ID 검증:</b> 출력에서 같은 ID가 두 번 쓰이는 경우가 가끔 있습니다. Chrome은 문제없이 렌더링하지만 더 엄격한 SVG 렌더러는 도면 일부를 누락할 수 있습니다. 브라우저에서 미리 보고, 파이프라인에 ID 중복 검사와 XML 유효성 검사를 넣으세요.</li><li><b>대량 처리:</b> 규모 있게 돌리려면 <b>vLLM</b>에 올려 폴더 단위 배치로 처리하는 방법을 권장합니다.</li><li><b>샘플링:</b> 도면과 다이어그램에는 temperature 0~0.3을 사용합니다.</li></ul><h5>적용 범위 판단</h5><table class=\"matrix-table\"><tr><th>입력 유형</th><th>적합도</th><th>비고</th></tr><tr><td>로고, 다이어그램, 차트</td><td>높음</td><td>특히 로고 품질이 뛰어남</td></tr><tr><td>CAD 도면, 평면도</td><td>높음</td><td>치수와 텍스트를 편집할 수 있고 레이어가 분리됨</td></tr><tr><td>사진, 복잡한 앱 화면</td><td>낮음</td><td>만화풍이나 손그림 스타일로 변환됨</td></tr></table><h5>더 큰 의미</h5><p>작성자는 이 모델의 본질을 SVG가 아니라 <b>OCR에서 가져온 압축 기법이 텍스트 읽기 외의 작업에도 통한다는 점</b>으로 봅니다. 이미지를 적은 비전 토큰으로 압축하고 작은 sparse decoder로 구조화된 출력을 쓰는 방식이라면, SVG는 출력할 수 있는 여러 코드 형식 중 하나일 뿐입니다. Baidu도 <b>정확한 기하 정보(exact geometry)</b> 용도를 언급했습니다. 로봇이 장면을 스케치해 지도를 만들고 내비게이션이나 SLAM에 쓰는 시나리오도 생각해 볼 수 있습니다. 폐쇄망이나 온프렘 환경에서는 MIT 라이선스, 소비자용 GPU로 충분한 크기, vLLM 배치 처리라는 세 조건 덕분에 도면 디지털화 파이프라인의 현실적인 후보입니다.</p>"
+      },
+      "en": {
+            "title": "Unlimited SVG: An OCR Model That Redraws Images as Editable Code",
+            "subtitle": "Baidu's Ernie team flips DeepSeek OCR's vision-token compression to turn CAD drawings, diagrams and logos into layered, editable SVG with a 3B MoE model (0.5B active) on a local GPU.",
+            "moduleTag": "VISION-TO-CODE LOCAL INFERENCE",
+            "takeaway": "The key idea isn't SVG. It's the pairing of a short visual prefix with a cheap sparse decoder: compress the image into 1,024 vision tokens, then write 10K+ tokens of structured code with a 0.5B-active MoE decoder. That brings image-to-code work, which used to need large frontier models, down to a small open model you can run locally.",
+            "box1": {
+                  "title": "1 · Architecture: Flipping OCR Compression to Draw",
+                  "html": "<p><b>Unlimited SVG</b> is an image-to-SVG model released by Baidu's Ernie team. Both the code and the open weights are <b>MIT licensed</b>. It is an MoE model with about <b>3B</b> total parameters and about <b>0.5B</b> active per token. It isn't a pixel tracer. It is an OCR model built on <b>DeepSeek OCR</b>, and it has a sibling in <b>Unlimited OCR</b>, which Baidu released in June. Think of it as the same model family pointed at a different job.</p><p>DeepSeek OCR showed that text stored as an image can take fewer tokens than the same text stored as text tokens, without losing accuracy. Unlimited SVG runs that idea in reverse. It takes the compressed vision tokens as input and generates SVG coordinates, lines, colors and layers. According to Baidu, the model first works out the objects, outlines, colors and how they relate, then redraws everything stroke by stroke into layers.</p><table class=\"matrix-table\"><tr><th>Stage</th><th>Component</th><th>Effect</th></tr><tr><td>Input (Encoder)</td><td>DeepSeek OCR's DeepEncoder: 2048×2048 input → 16,384 patches → compressed to <b>1,024 vision tokens</b></td><td>Short visual prefix. Thin lines and small text survive the compression, which suits technical drawings</td></tr><tr><td>Output (Decoder)</td><td>Mixture-of-Experts decoder (~0.5B active)</td><td>Routes to only the experts it needs, keeping fidelity high while writing 10K+ tokens quickly</td></tr></table><p>In short, a <b>short visual prefix plus a cheap decoder</b> is what makes this possible in such a small model.</p>"
+            },
+            "box2": {
+                  "title": "2 · Why This Was Hard, and Hands-On Results",
+                  "html": "<p>An SVG is just code. A simple logo takes a few hundred tokens, but a <b>floor plan, a busy illustration or a detailed cartoon</b> easily goes past <b>10,000 output tokens</b>. With large proprietary models or large dense open models, every one of those tokens is slow, and proprietary APIs make it expensive too. Baidu says that until now this task needed a top-tier frontier model, and the open-weight LLMs shown on the channel were hit and miss. Unlimited SVG attacks the problem from both ends at once, with input compression and sparse decoding.</p><p><b>Test setup:</b> The presenter ran it on a GB300, which is far more than the model needs. It runs on many consumer-grade GPUs, though older cards may have problems. For drawings and diagrams he used Baidu's recommended <b>temperature of 0 to 0.3</b>. His custom harness UI takes a folder of images, pads each one to a square, streams the SVG and renders it live while it is being written. Along the way it measures <b>speed, token count and whether the output is valid XML</b>, so results are measured rather than eyeballed.</p><ul><li><b>Baidu's own gallery:</b> The local regenerations came out at nearly the same quality as Baidu's published SVGs.</li><li><b>Floor plans and CAD drawings</b> (the headline use case): Output is clean, and dimensions and labels are real text you can click and edit. With a traced image you would have to redraw them by hand.</li><li><b>Photos and busy app screens:</b> These don't come out photorealistic. Expect a cartoonish or hand-drawn style.</li><li><b>Limitations:</b> No official benchmarks yet, the technical report is still marked as coming soon, and nothing is known about the training data. For now, the only evidence is running the model yourself.</li></ul>"
+            },
+            "box3": {
+                  "title": "3 · Deployment Checklist and Strategic Implications",
+                  "html": "<h5>Operational notes</h5><ul><li><b>Remove the square padding:</b> Every input is padded to a square with gray bars. <b>Crop the viewBox back to the original image area</b> after generation.</li><li><b>Check for duplicate IDs:</b> Outputs occasionally reuse the same ID twice. Chrome handles this fine, but stricter SVG renderers can drop parts of the drawing. Preview in a browser, and add duplicate-ID and XML validity checks to the pipeline.</li><li><b>Batch at scale:</b> For volume work, serve the model on <b>vLLM</b> and run it over a folder in batches.</li><li><b>Sampling:</b> Use temperature 0 to 0.3 for drawings and diagrams.</li></ul><h5>Fit by input type</h5><table class=\"matrix-table\"><tr><th>Input type</th><th>Fit</th><th>Notes</th></tr><tr><td>Logos, diagrams, charts</td><td>High</td><td>Logo quality is especially strong</td></tr><tr><td>CAD drawings, floor plans</td><td>High</td><td>Dimensions and text are editable, and parts sit on separate layers</td></tr><tr><td>Photos, busy app screens</td><td>Low</td><td>Comes out in a cartoonish or hand-drawn style</td></tr></table><h5>The bigger idea</h5><p>The presenter sees the real point not as SVG but as proof that <b>the compression trick from OCR works for more than reading text</b>. If you can compress an image into a small set of vision tokens and have a small sparse decoder write structured output, SVG is just one of many code formats you could produce. Baidu itself mentions <b>exact geometry</b> as a target. You could also picture a robot sketching a scene into a map for navigation or SLAM. For air-gapped and on-prem environments, three things make it a realistic candidate for drawing-digitization pipelines: the MIT license, a size that fits consumer GPUs, and vLLM batch serving.</p>"
+            }
+      },
+      "addedDate": "2026-12-08"
+},
+
+    {
       "id": "ebs-ai-isop-free-ai-literacy-platform-2026",
       "categoryId": "agentops",
       "moduleTag": "PUBLIC AI LITERACY PLATFORM",
