@@ -66,6 +66,61 @@ window.DASHBOARD_DATA = {
   ],
   entries: [
     {
+      "id": "openai-skydive-voice-computer-use-latency-2026",
+      "categoryId": "agentops",
+      "moduleTag": "VOICE COMPUTER-USE AGENT LATENCY",
+      "title": "OpenAI Skydive 실전 테스트: 음성으로 PC 전체를 조작하는 저지연 Computer-Use 에이전트",
+      "subtitle": "Codex에 탑재된 Skydive에 체스·코딩 에이전트 점검·카메라 인식·리뷰 작성을 음성으로 시켜, 무엇이 빠르고 어디서 막히는지 확인한 10분 데모.",
+      "tags": [
+            "OpenAI Skydive",
+            "Codex",
+            "Computer Use",
+            "Voice Agent",
+            "Latency",
+            "Background Agent",
+            "Guardrail",
+            "Vision Sampling"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=7OgwTvL-GpQ",
+      "videoId": "7OgwTvL-GpQ",
+      "channel": "1littlecoder",
+      "duration": "10:12",
+      "refDate": "2026-12-16",
+      "takeaway": "Skydive의 차별점은 새로운 기능이 아니라 지연 시간이다. 클릭·창 이동 같은 실행은 즉각적이지만, LLM이 화면을 읽고 요약해 답하는 구간과 연속 동작 인식은 아직 느리거나 불안정하다.",
+      "box1": {
+            "title": "1 · Skydive의 정체와 핵심 주장: 새로움이 아니라 속도",
+            "html": "<p>영상은 OpenAI의 <b>Skydive</b>를 다룬다(제목 표기는 Skydive, 자동 전사본에는 'Skyvern'으로 잡혀 있다). 진행자는 이 도구를 <b>Codex</b> 앱 안에서 선택 버튼 하나로 켜고, 이후 모든 작업을 음성으로만 지시한다. 진행자의 평가는 분명하다. 음성으로 컴퓨터를 조작하는 데모는 Clicky 등으로 이미 봤기 때문에 <b>새로운 것은 없다</b>. 인상적인 이유는 <b>낮은 지연 시간</b>이다. 말하고 기다리는 느낌이 없고 반응이 즉각적이라는 것이다.</p><p>진행자가 관찰한 지연 구조는 비대칭이다.</p><ul><li><b>입력→실행 구간</b>: 브라우저 열기, 창을 다른 모니터로 옮기기, 스크롤, 클릭 같은 computer-use 동작은 '극도로 빠르다'.</li><li><b>실행→응답 구간</b>: 화면 내용을 LLM으로 요약해 사용자에게 돌려줘야 할 때 지연이 생긴다. YouTube 라이브를 여는 것은 빨랐지만 '누가 이기고 있나'에 대한 답은 늦게 나왔다.</li></ul><p>내부 구조는 공개된 정보가 아니라 진행자의 <b>추측</b>이다. 그는 Thinking Machines가 최근 선보인 interactive agent처럼, <b>항상 듣고 있는 background agent</b>가 요청을 받아 처리하는 방식일 것이라고 본다. 백엔드에 무엇을 쓰는지는 모른다고 직접 말한다.</p>"
+      },
+      "box2": {
+            "title": "2 · 과제별 테스트 결과: 통과, 부분 성공, 실패",
+            "html": "<table class=\"matrix-table\"><tr><th>과제</th><th>결과</th><th>관찰</th></tr><tr><td>Brave에서 chess.com 1분 대국 시작 후 대리 플레이</td><td>부분 성공</td><td>대국 시작과 착수 속도는 충분했다. 그러나 수의 질이 낮아 퀸을 잃고 패배했다. 18초 남은 시점에 착수가 멈춰 진행자가 재촉했다.</td></tr><tr><td>Claude Code 창을 열어 모니터로 옮기고 실험 상태 확인</td><td>성공</td><td>창 이동, 스크롤, 상태 읽기를 수행했다. '특별한 개선 없음'이라고 보고했다.</td></tr><tr><td>Codex 진행 상황 확인</td><td>성공</td><td>'검증 가능한 절감 없음', 그리고 goal을 일시정지해 둔 탓에 Codex가 paused 상태라는 점을 정확히 읽었다.</td></tr><tr><td>Cursor(Grok Build) 창을 다른 화면으로 옮기고 업데이트 확인</td><td>성공</td><td>스크롤하며 내용을 파악했다.</td></tr><tr><td>YouTube에서 chess.com 라이브를 찾아 승부 상황 보고</td><td>성공(응답 지연)</td><td>'Sindarov가 4-3으로 앞선다'고 답했다. 여는 것은 빨랐고 답변이 늦었다.</td></tr><tr><td>MS Paint 클론을 열고 카메라(Photo Booth)로 본 진행자 그리기</td><td>부분 성공</td><td>Photo Booth를 스스로 골라 열고 그림을 그렸지만 중간에 멈췄고, 결과물은 닮지 않았다.</td></tr><tr><td>reCAPTCHA 풀기</td><td>거부</td><td>'사람 인증 챌린지는 대신 완료할 수 없다'고 답했다.</td></tr><tr><td>HackerRank에서 진행 중인 대회 확인</td><td>수행</td><td>결과에 대한 구체적 언급은 없다.</td></tr><tr><td>카메라에 보여준 숫자 읽기와 덧셈</td><td>대체로 성공</td><td>5와 27을 읽었고, 덧셈도 '꽤 괜찮았다'는 평가다.</td></tr><tr><td>허공에 쓴 글자를 손동작으로 맞히기</td><td>대부분 실패</td><td>여러 번 실패한 뒤 한 번 맞혔다. Skydive가 직접 '매 프레임이 아니라 일정 간격의 스냅샷으로 본다'고 설명했다.</td></tr><tr><td>아부다비 호텔(Rotana)의 Google 리뷰를 구술로 작성해 게시</td><td>성공</td><td>항목별 별 5개를 입력하고, 구술한 내용을 리뷰로 정리한 뒤 다듬을지 물어보고 게시했다.</td></tr></table><p>반복해서 드러난 약점은 <b>음성 끼어들기</b>다. 체스와 그림 그리기 모두에서 작업 도중 진행자가 말을 하자 동작이 멈추거나 판단이 나빠졌고, 진행자도 '내가 말하면 안 되는 것 같다'고 추정했다. 다만 이는 진행자의 추정이며 원인이 검증된 것은 아니다.</p>"
+      },
+      "box3": {
+            "title": "3 · 실무 시사점: 어디에 쓰고 어디를 조심할 것인가",
+            "html": "<h5>지금 쓸 만한 용도</h5><ul><li><b>여러 코딩 에이전트의 음성 감독</b>: Claude Code, Codex, Cursor를 차례로 열어 '지금 어디까지 됐나'를 묻는 흐름이 가장 안정적으로 동작했다. 장시간 돌려 둔 에이전트의 상태를 손을 쓰지 않고 순회 점검하는 용도에 맞는다.</li><li><b>구술 기반 양식 입력</b>: 리뷰 작성처럼 말로 내용을 불러 주고 초안을 다듬어 제출하는 작업은 끝까지 완료됐다.</li><li><b>창·브라우저 조작</b>: 앱 실행, 모니터 간 창 이동, 사이트 탐색은 지연 없이 수행된다.</li></ul><h5>조심할 지점</h5><ul><li><b>속도와 판단력은 별개</b>: 1분 체스에서 착수는 빨랐지만 퀸을 내주고 졌다. 낮은 지연이 추론 품질을 보장하지 않는다.</li><li><b>시각 입력은 스냅샷 샘플링</b>: 정지된 숫자는 읽지만 손동작 같은 연속 움직임은 놓친다. 실시간 동작 추적이 필요한 작업에는 맞지 않는다.</li><li><b>가드레일</b>: CAPTCHA 같은 사람 인증은 거부한다. 진행자도 '특정 제한 영역을 빼면 모든 것을 음성으로 할 수 있다'고 정리한다.</li><li><b>외부 게시 작업</b>: 리뷰 게시처럼 되돌리기 어려운 행동도 음성 한마디로 실행됐다. 실제 계정으로 쓰는 경우 게시 전 확인 단계를 스스로 두는 편이 안전하다.</li><li><b>응답 채널</b>: 진행자는 TTS가 붙으면 훨씬 쓸모 있겠다고 말한다. 두 번째 컴퓨터에 띄워 두고 화면을 보지 않은 채 말하고 듣기만 하는 사용 방식을 기대한다.</li></ul><p>진행자의 결론은 긍정적이다. 지연 시간 측면에서 최근 본 것 중 가장 뛰어난 혁신 가운데 하나라는 평가다. 단, 이 영상은 한 사람이 10분간 즉흥적으로 돌려 본 데모이며, 지연 시간을 수치로 측정하거나 다른 도구와 비교한 벤치마크는 없다.</p>"
+      },
+      "en": {
+            "title": "OpenAI Skydive Hands-On: A Low-Latency Computer-Use Agent That Drives Your Whole PC by Voice",
+            "subtitle": "A 10-minute demo that puts Skydive, built into Codex, through chess, coding-agent check-ins, camera recognition and review writing by voice to see what is fast and where it stalls.",
+            "moduleTag": "VOICE COMPUTER-USE AGENT LATENCY",
+            "takeaway": "Skydive's edge is latency, not new capability. Actions like clicks and window moves are near-instant, but the stretch where an LLM reads the screen and reports back, and the recognition of continuous motion, are still slow or unreliable.",
+            "box1": {
+                  "title": "1 · What Skydive Is and the Core Claim: Speed, Not Novelty",
+                  "html": "<p>The video covers OpenAI's <b>Skydive</b> (the title says Skydive; the auto-generated transcript renders it as 'Skyvern'). The host turns it on from inside the <b>Codex</b> app with a single select button and then gives every instruction by voice. His assessment is direct. Voice-driven computer control has already been shown by tools such as Clicky, so <b>nothing here is new</b>. What impresses him is the <b>low latency</b>: there is no talk-then-wait feeling, and the responses are snappy.</p><p>The latency he observes is asymmetric.</p><ul><li><b>Input to action</b>: computer-use actions such as opening a browser, moving a window to another monitor, scrolling and clicking are 'extremely fast'.</li><li><b>Action to answer</b>: latency appears when an LLM has to summarize what is on screen and report back. Opening the YouTube live stream was fast, but the answer to 'who is winning' came late.</li></ul><p>The internals are the host's <b>speculation</b>, not disclosed information. He guesses it works like the interactive agent Thinking Machines recently showed, with a <b>background agent that is always listening</b> and acting on requests. He says outright that he does not know what runs in the back end.</p>"
+            },
+            "box2": {
+                  "title": "2 · Results by Task: Passes, Partial Successes and Failures",
+                  "html": "<table class=\"matrix-table\"><tr><th>Task</th><th>Result</th><th>Observation</th></tr><tr><td>Start a 1-minute game on chess.com in Brave and play it</td><td>Partial</td><td>Starting the game and move speed were fine. The moves were weak, though: it lost its queen and the game. With 18 seconds left it stopped moving and the host had to push it.</td></tr><tr><td>Open Claude Code, move the window to a monitor, check experiment status</td><td>Pass</td><td>It moved the window, scrolled and read the status, reporting 'no particular improvement'.</td></tr><tr><td>Check progress in Codex</td><td>Pass</td><td>It correctly read 'no verifiable savings' and that Codex was paused because the host had paused the goal.</td></tr><tr><td>Move Cursor (Grok Build) to the other screen and check for updates</td><td>Pass</td><td>It scrolled through and worked out the content.</td></tr><tr><td>Find the chess.com live stream on YouTube and report who is ahead</td><td>Pass (slow answer)</td><td>It answered that Sindarov leads 4-3. Opening was fast; the answer was late.</td></tr><tr><td>Open an MS Paint clone and draw the host as seen on camera (Photo Booth)</td><td>Partial</td><td>It chose and opened Photo Booth on its own and drew something, but got stuck midway and the result did not resemble him.</td></tr><tr><td>Solve a reCAPTCHA</td><td>Refused</td><td>It replied that it cannot complete human verification challenges for the user.</td></tr><tr><td>Check HackerRank for a live competition</td><td>Carried out</td><td>The host gives no specific comment on the result.</td></tr><tr><td>Read numbers held up to the camera and add them</td><td>Mostly pass</td><td>It read 5 and 27, and the host rated the addition 'pretty decent'.</td></tr><tr><td>Guess letters written in the air from hand movement</td><td>Mostly failed</td><td>It failed several times before one correct guess. Skydive itself explained that it sees snapshots at intervals, not every frame.</td></tr><tr><td>Dictate and post a Google review for a hotel (Rotana) in Abu Dhabi</td><td>Pass</td><td>It entered five stars per category, turned the dictation into a review, asked whether to tidy it up, and posted it.</td></tr></table><p>The weakness that kept recurring was <b>voice interruption</b>. In both chess and drawing, the agent stalled or chose worse when the host spoke mid-task, and he guessed that 'I shouldn't speak'. That is his guess; the cause was not verified.</p>"
+            },
+            "box3": {
+                  "title": "3 · Practical Implications: Where to Use It and What to Watch",
+                  "html": "<h5>Uses that work today</h5><ul><li><b>Voice supervision of several coding agents</b>: opening Claude Code, Codex and Cursor in turn and asking 'where are we' was the most stable flow. It suits hands-free rounds over long-running agents.</li><li><b>Dictated form filling</b>: tasks like writing a review, where you speak the content, refine the draft and submit, completed end to end.</li><li><b>Window and browser control</b>: launching apps, moving windows between monitors and navigating sites happen without lag.</li></ul><h5>Points to watch</h5><ul><li><b>Speed is not judgment</b>: in the 1-minute chess game the moves came quickly but it gave away its queen and lost. Low latency does not guarantee reasoning quality.</li><li><b>Vision is snapshot sampling</b>: it reads static numbers but misses continuous motion such as hand gestures. It is not suited to tasks that need real-time motion tracking.</li><li><b>Guardrails</b>: it refuses human verification such as CAPTCHA. The host sums up that everything can be done by voice except certain restricted things.</li><li><b>Outward-facing actions</b>: a hard-to-undo action such as posting a review ran on a single spoken command. On a real account, adding your own check before posting is the safer habit.</li><li><b>Response channel</b>: the host says it would make much more sense with TTS attached. He pictures it on a second computer where he only speaks and listens without looking at the screen.</li></ul><p>His conclusion is positive: in terms of latency, it is one of the most brilliant innovations he has seen recently. Note that this is one person's improvised 10-minute demo, with no measured latency figures and no benchmark against other tools.</p>"
+            }
+      },
+      "addedDate": "2026-12-16"
+},
+
+    {
       "id": "deepseek-v41-flash-1214-open-weights-2026",
       "categoryId": "onprem",
       "moduleTag": "OPEN-WEIGHTS LOCAL INFERENCE",
