@@ -66,6 +66,63 @@ window.DASHBOARD_DATA = {
   ],
   entries: [
     {
+      "id": "neutts-mini-1-on-device-tts-58x-faster-kokoro-2026",
+      "categoryId": "onprem",
+      "moduleTag": "ON-DEVICE TTS BENCHMARK",
+      "title": "Kokoro보다 58배 빠른 초소형 온디바이스 TTS: Neuphonic NeuTTS Mini 1 실측 리뷰",
+      "subtitle": "Android 중앙값 기준 첫 음성까지 47ms, 약 260MB 메모리로 폰·Mac에서 완전 로컬 구동되는 9개 언어 TTS의 속도·품질·라이선스 한계를 실측 데모로 점검한다.",
+      "tags": [
+            "TTS",
+            "NeuTTS Mini 1",
+            "Neuphonic",
+            "Kokoro",
+            "On-Device AI",
+            "Apple Neural Engine",
+            "GGUF",
+            "Voice Cloning",
+            "Time-to-First-Audio",
+            "Local Inference"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=EJckG7XLUYk",
+      "videoId": "EJckG7XLUYk",
+      "channel": "1littlecoder",
+      "duration": "9:55",
+      "refDate": "2026-12-23",
+      "takeaway": "NeuTTS Mini 1은 음질이 아니라 지연시간에서 판을 바꾼 모델이다. 첫 음성까지 47ms(Kokoro 2,752ms 대비 약 58배)라는 속도 덕분에 로컬 LLM과 묶는 실시간 음성 시스템이 현실적이 되지만, 프로소디는 Kokoro가 여전히 낫고 상업적 사용은 전용 라이선스 검토가 필요하다.",
+      "box1": {
+            "title": "1 · 모델 개요와 벤치마크: 무엇이 얼마나 빠른가",
+            "html": "<p><b>Neuphonic</b>(전사본 표기 'Newphonic')이 공개한 <b>NeuTTS Mini 1</b>(전사본 표기 'New TTS Mini One')은 PC·폰에서 완전히 로컬로 도는 초소형 text-to-speech 모델이다. 진행자는 '빠르고, 무료이고, 로컬이어야 한다면 아마 이 모델'이라고 평가하며, 이 품질대에서 본 가장 빠른 TTS 중 하나라고 말한다. TTS뿐 아니라 <b>voice cloning</b>, 문장이 다 만들어지기 전에 오디오를 내보내는 <b>streaming</b>, <b>단어별 타임스탬프</b>도 제공한다.</p><h5>공개 벤치마크 (Android 폰 기준)</h5><table class=\"matrix-table\"><tr><th>모델</th><th>파라미터</th><th>첫 음성까지 시간</th><th>메모리</th></tr><tr><td><b>NeuTTS Mini 1</b></td><td>영상에서 '약 47M 수준'으로 언급(불명확)</td><td><b>47ms</b></td><td>약 262MB와 비슷한 수준</td></tr><tr><td>Gradium 팀의 40M 모델(전사본 표기 'Phone on')</td><td>40M</td><td>209ms</td><td>약 262MB</td></tr><tr><td>Kokoro</td><td>82M</td><td>2,752ms</td><td>약 673MB</td></tr></table><p>첫 음성까지 시간은 Kokoro 대비 약 <b>58배</b>(2,752 ÷ 47), 40M 경쟁 모델 대비 약 4.4배 빠르다. 메모리는 Kokoro의 약 40% 수준이다. real-time factor도 표에 있으나 영상에서 수치는 읽지 않았다.</p><p>진행자는 이 수치가 <b>2026년 Android 폰 43종의 중앙값</b>으로 산출됐다는 점을 들어 cherry-picking은 아니라고 본다. 다만 벤더가 직접 공개한 수치이며, 영상에서 독립 재현은 하지 않았다.</p>"
+      },
+      "box2": {
+            "title": "2 · 배포 조건과 Mac 실측 데모",
+            "html": "<h5>배포·구동 조건</h5><ul><li><b>접근</b>: Hugging Face에서 소속·직무를 적는 폼을 한 번 제출해야 한다(gated). 제출하면 바로 승인된다고 한다.</li><li><b>라이선스</b>: Apache 2.0이나 MIT 같은 순수 permissive가 아닌 자체 <b>NeuTTS open license</b>의 open weights다. 개인 사용은 무료이고, 진행자는 상업적 사용 시에만 신경 쓰면 된다고 설명한다.</li><li><b>런타임</b>: CPU와 <b>Apple Neural Engine</b> 모두 지원하며, 양자화된 <b>GGUF</b> 버전도 공개됐다.</li><li><b>음성·언어</b>: 내장 음성 22개, 9개 언어(English, French, German, Spanish, Portuguese, Italian, Korean, Chinese, Japanese). 영어는 Amelia·Oscar 2종, 독일어는 3종.</li><li><b>도구</b>: 진행자가 Apple Silicon Mac용 로컬 웹앱을 만들어 GitHub에 공개했다(음성 선택, Neural Engine/CPU 전환).</li></ul><h5>Apple M4 Pro(48GB) 실측</h5><p>'128 MB USB drive' 문장을 넣자 커피 한 모금을 다 마시기도 전에 생성과 재생이 끝났다. <b>'128 MB'를 '128 megabytes'로</b> 읽었고 'USB'도 정확했다. 1998, 2003, 2004, 1989 등 연도가 들어간 문장도 모두 올바르게 읽었다. 다른 작업이 42GB를 점유한 상태였는데도 이 모델은 메모리 상위 프로세스에 들지 않았다.</p><p>French 2문장과 German 1문장도 테스트했다. 진행자는 두 언어를 몰라 '그 언어처럼 들린다'는 수준으로만 평가했고, 정확도 판단은 시청자에게 넘겼다. 여러 문장으로 된 긴 텍스트도 무리 없이 처리했다. Korean을 포함한 나머지 언어는 테스트하지 않았다.</p>"
+      },
+      "box3": {
+            "title": "3 · 한계와 실무 적용 판단",
+            "html": "<h5>확인된 한계</h5><ul><li><b>음질·프로소디</b>: 진행자는 '프로소디가 훌륭하다고는 못 하겠다'며 <b>품질은 Kokoro가 아마 더 낫다</b>고 인정한다. 강점은 품질이 아니라 '본 적 없는 수준'의 속도다.</li><li><b>발화 속도</b>: 말하는 속도가 약간 느리게 느껴진다고 했다. 조절 옵션이 있는지는 확인하지 못했고, streaming 방식 때문일 수 있다고 추측한다.</li><li><b>voice cloning</b>: 인도 억양의 본인 목소리로 두 번 시도했으나 '일부만 비슷하다', '이탈리아인이나 스페인인이 영어를 하는 버전 같다'는 결과였다. 비표준 억양의 복제 충실도는 낮다.</li><li><b>음성 선택</b>: Oscar보다 Amelia를 선호해 데모 대부분을 Amelia로 진행했다. 22개 중 2개만 들어본 것이다.</li></ul><h5>적용 판단</h5><table class=\"matrix-table\"><tr><th>상황</th><th>판단</th></tr><tr><td>로컬 LLM과 묶는 duplex 음성 대화 시스템</td><td>적합. 47ms급 첫 음성 지연이 핵심 가치</td></tr><tr><td>자녀용 로컬 튜터링, 텍스트 읽어주기</td><td>적합. 무료이고 오프라인 구동</td></tr><tr><td>폰 등 저사양 기기 내장 음성</td><td>적합. 약 260MB 메모리, GGUF 제공</td></tr><tr><td>내레이션 등 음질 최우선 콘텐츠</td><td>Kokoro 등과 직접 비교 후 결정</td></tr><tr><td>상업 제품 탑재</td><td>NeuTTS open license 조항을 먼저 검토</td></tr><tr><td>특정 화자 음색의 정밀 복제</td><td>현 수준으로는 부족</td></tr></table><p>결론적으로 진행자는 '모든 로컬 용도에 좋은 모델일 것'이라며 open weights 공개를 높이 평가한다. 도입 전에는 대상 기기에서 지연시간을 직접 재고, Korean 등 영상에서 검증되지 않은 언어의 품질을 따로 확인해야 한다.</p>"
+      },
+      "en": {
+            "title": "A Tiny On-Device TTS 58x Faster Than Kokoro: Hands-On with Neuphonic NeuTTS Mini 1",
+            "subtitle": "A hands-on check of the speed, quality and licensing limits of a fully local, 9-language TTS that reaches first audio in 47ms (Android median) on roughly 260MB of memory, on phones and Macs.",
+            "moduleTag": "ON-DEVICE TTS BENCHMARK",
+            "takeaway": "NeuTTS Mini 1 changes the game on latency, not on audio quality. Its 47ms time to first audio (about 58x faster than Kokoro's 2,752ms) makes real-time voice systems paired with local LLMs practical, but Kokoro still has better prosody and commercial use requires reviewing a custom license.",
+            "box1": {
+                  "title": "1 · Model Overview and Benchmarks: What Is Fast, and How Fast",
+                  "html": "<p><b>NeuTTS Mini 1</b> from <b>Neuphonic</b> (transcribed as 'Newphonic' and 'New TTS Mini One') is a tiny text-to-speech model that runs fully locally on a computer or phone. The host's verdict is that if you need TTS that is fast, free and local, this is probably the one, and that it is among the fastest TTS models of this quality he has seen. Beyond TTS it offers <b>voice cloning</b>, <b>streaming</b> that emits audio while the rest of the sentence is still being generated, and <b>per-word timestamps</b>.</p><h5>Published benchmark (Android phones)</h5><table class=\"matrix-table\"><tr><th>Model</th><th>Parameters</th><th>Time to first audio</th><th>Memory</th></tr><tr><td><b>NeuTTS Mini 1</b></td><td>Mentioned as 'about 47M-ish' in the video (unclear)</td><td><b>47ms</b></td><td>Similar to about 262MB</td></tr><tr><td>The Gradium team's 40M model (transcribed as 'Phone on')</td><td>40M</td><td>209ms</td><td>About 262MB</td></tr><tr><td>Kokoro</td><td>82M</td><td>2,752ms</td><td>About 673MB</td></tr></table><p>Time to first audio is about <b>58x</b> faster than Kokoro (2,752 ÷ 47) and about 4.4x faster than the 40M competitor. Memory is roughly 40% of Kokoro's. Real-time factor is also in the table, but the video does not read out the figures.</p><p>The host considers the numbers not cherry-picked because they are <b>medians over 43 Android phones in 2026</b>. They are still vendor-published figures, and the video does not reproduce them independently.</p>"
+            },
+            "box2": {
+                  "title": "2 · Deployment Conditions and the Mac Demo",
+                  "html": "<h5>Deployment and runtime conditions</h5><ul><li><b>Access</b>: You submit a one-time form on Hugging Face with your affiliation and role (gated). The host says approval is immediate.</li><li><b>License</b>: Open weights under a custom <b>NeuTTS open license</b>, not a purely permissive one like Apache 2.0 or MIT. Personal use is free, and the host says the license only matters for commercial use.</li><li><b>Runtime</b>: Runs on CPU and on the <b>Apple Neural Engine</b>, and a quantized <b>GGUF</b> version is available.</li><li><b>Voices and languages</b>: 22 built-in voices across 9 languages (English, French, German, Spanish, Portuguese, Italian, Korean, Chinese, Japanese). English has two voices, Amelia and Oscar; German has three.</li><li><b>Tooling</b>: The host built a local web app for Apple Silicon Macs and published it on GitHub (voice selection, Neural Engine/CPU switch).</li></ul><h5>Measured on an Apple M4 Pro (48GB)</h5><p>With the sentence about a '128 MB USB drive', generation and playback finished before the host completed a sip of coffee. It read <b>'128 MB' as '128 megabytes'</b> and pronounced 'USB' correctly. Sentences containing years such as 1998, 2003, 2004 and 1989 were all read correctly. With 42GB already occupied by other work, the model did not appear among the top memory consumers.</p><p>He also tested two French sentences and one German sentence. He speaks neither language, so his assessment was only that they sound like the language, and he left accuracy to viewers. A longer multi-sentence text was handled without trouble. The remaining languages, including Korean, were not tested.</p>"
+            },
+            "box3": {
+                  "title": "3 · Limits and Practical Adoption Calls",
+                  "html": "<h5>Confirmed limitations</h5><ul><li><b>Audio quality and prosody</b>: The host says he would not call the prosody great and concedes that <b>Kokoro probably has better quality</b>. The strength is speed at a level he has never seen, not quality.</li><li><b>Speaking pace</b>: The speech felt slightly slow to him. He had not found a speed control and guesses the pacing may come from how the audio is streamed.</li><li><b>Voice cloning</b>: Two attempts with his own Indian-accented voice produced results he described as only partly similar and like an Italian or Spanish version of himself speaking English. Cloning fidelity for non-standard accents is low.</li><li><b>Voice choice</b>: He preferred Amelia to Oscar and ran most of the demo with Amelia. Only 2 of the 22 voices were heard.</li></ul><h5>Adoption calls</h5><table class=\"matrix-table\"><tr><th>Situation</th><th>Call</th></tr><tr><td>Duplex voice conversation paired with a local LLM</td><td>Good fit. The 47ms-class first-audio latency is the core value</td></tr><tr><td>Local tutoring for kids, reading text aloud</td><td>Good fit. Free and runs offline</td></tr><tr><td>Built-in voice on low-spec devices such as phones</td><td>Good fit. About 260MB of memory, GGUF available</td></tr><tr><td>Quality-first content such as narration</td><td>Compare directly against Kokoro and others before deciding</td></tr><tr><td>Shipping inside a commercial product</td><td>Review the NeuTTS open license terms first</td></tr><tr><td>Precise cloning of a specific speaker's voice</td><td>Not sufficient at the current level</td></tr></table><p>The host concludes it is probably a great model for every local use and credits the company for releasing open weights. Before adopting it, measure latency on your target devices and separately check quality in languages the video did not verify, such as Korean.</p>"
+            }
+      },
+      "addedDate": "2026-12-25"
+},
+
+    {
       "id": "nvidia-dory-2-looped-transformer-2026",
       "categoryId": "onprem",
       "moduleTag": "LOOPED TRANSFORMER LOCAL INFERENCE",
