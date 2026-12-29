@@ -66,6 +66,62 @@ window.DASHBOARD_DATA = {
   ],
   entries: [
     {
+      "id": "chatgpt-dsa-mentor-learning-loop-2026",
+      "categoryId": "agentops",
+      "moduleTag": "LLM-GUIDED LEARNING LOOP",
+      "title": "ChatGPT를 DSA 개인 멘토로: 로드맵 설계부터 LeetCode 디버깅, 모의 면접까지",
+      "subtitle": "로드맵 → 서브토픽 분해 → 순차 학습 → 퀴즈 검증 → LeetCode 실전 → 모의 면접으로 이어지는 프롬프트 루프와, 진도를 채팅 밖 문서에서 관리하는 운영법을 정리한다.",
+      "tags": [
+            "ChatGPT",
+            "DSA",
+            "Prompt Engineering",
+            "LeetCode",
+            "Learning Roadmap",
+            "Mock Interview",
+            "Time Complexity",
+            "Python",
+            "Progress Tracking"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=oJTwfDCwh-k",
+      "videoId": "oJTwfDCwh-k",
+      "channel": "Intellipaat",
+      "duration": "11:32",
+      "refDate": "2026-12-29",
+      "takeaway": "ChatGPT는 정답 자판기가 아니라 '분해 → 설명 → 검증 → 피드백'을 반복시키는 멘토로 써야 하며, 진도 상태는 채팅 기록이 아닌 외부 문서에 두고 문제는 반드시 스스로 먼저 풀어야 한다. 목표는 프롬프트를 잘 쓰는 것이 아니라 DSA를 잘하는 것이다.",
+      "box1": {
+            "title": "1 · 로드맵 설계와 진도 상태의 외부화",
+            "html": "<p>영상의 출발점은 DSA를 어디서부터 시작할지 모르는 완전 초보자다. 첫 단계는 ChatGPT에게 <b>자신의 수준을 명시한 로드맵</b>을 요청하는 것이다. 프롬프트에는 'DSA는 완전 초보, 기본 Python은 안다, 사전 지식 없음'이라는 전제와 함께 '기초에서 기술 면접에 필요한 고급 개념까지, 올바른 학습 순서로 배열하라'는 조건을 넣는다. 결과로 Time &amp; Space Complexity, Arrays, Strings, Linked List, Stacks, Queues, Searching/Sorting 등이 순서대로 나온다.</p><p>문제는 이 초안이 <b>학습자가 실제로 쓸 수 있는 시간</b>을 고려하지 않는다는 점이다. 그래서 두 번째 프롬프트로 제약을 건다. 영상의 예시는 <b>하루 1시간, 주 5일</b>이며, 로드맵을 주 단위로 나누고 요일별 학습 내용, 개념 학습·코딩 연습·복습에 각각 쓸 시간을 지정하되 '초보자에게 현실적인 일정'으로 만들라고 요구한다.</p><ul><li><b>순서가 핵심</b>: DSA는 서로 연결돼 있어 Arrays·Strings·Linked List 같은 기초가 약하면 Trees·Graphs가 훨씬 어려워진다. 여러 주제를 동시에 시작하지 않는다.</li><li><b>로드맵은 채팅 밖에 저장</b>: Google Docs, Excel, Notion 중 하나에 전체 로드맵을 옮기고 주제별 섹션(탭)을 만든다.</li><li><b>완료 표시</b>: 개념이나 주제를 끝낼 때마다 done으로 표시해 완료·대기·복습 대상을 한눈에 본다.</li></ul><p>요점은 <b>진도 추적을 ChatGPT 대화 기록에 의존하지 않는 것</b>이다. 대화는 학습 수단이고, 상태의 원본은 사용자가 소유한 문서다.</p>"
+      },
+      "box2": {
+            "title": "2 · 서브토픽 분해 → 순차 학습 → 퀴즈 검증 루프",
+            "html": "<p>한 주제를 한 번의 응답으로 통째로 가르쳐 달라고 하지 않는다. 먼저 <b>'가르치기 전에 이 주제의 서브토픽 전체 목록을 올바른 순서로, 초보자 기준으로 중요한 기초를 빼지 말고 달라'</b>고 요청한다. Time &amp; Space Complexity라면 개요, 시간 복잡도 이해, Big-O 표기, 상수 시간, 선형 시간 등이 나오며, 이 목록을 추적 문서의 해당 섹션에 붙여 넣어 체크리스트로 쓴다.</p><p>이후 서브토픽을 하나씩 진행한다. 첫 프롬프트는 '첫 서브토픽을 실생활 예시로 자세히 설명하고, 왜 DSA에서 중요한지 설명하라. 사전 지식이 없다고 가정하라'이고, 다음부터는 '이어서 다음 서브토픽을 간단한 Python 예제로 설명하라'로 넘어간다. <b>'사전 지식 없음' 문구는 매번 반복</b>한다. 이해 없이 'next'만 연타하지 말고, 막히면 더 쉬운 예시나 코드 비교를 요청해 한 서브토픽을 확실히 끝낸 뒤 문서에 완료 표시를 한다.</p><table class=\"matrix-table\"><tr><th>단계</th><th>프롬프트 핵심</th><th>산출물</th></tr><tr><td>분해</td><td>가르치기 전에 서브토픽 목록을 순서대로</td><td>주제별 체크리스트</td></tr><tr><td>학습</td><td>실생활 예시 + Python 예제, 사전 지식 없음 가정</td><td>서브토픽 단위 이해</td></tr><tr><td>검증</td><td>10문제, 쉬움 → 중간 → 어려움, 한 번에 한 문제, 답 비공개</td><td>이해도 점검</td></tr><tr><td>보강</td><td>오답 이유 설명 + 다른 예시, 약한 서브토픽 추가 문제</td><td>복습 대상 목록</td></tr></table><p>모든 서브토픽을 끝내도 바로 다음 주제로 넘어가지 않는다. <b>10문제 테스트</b>를 요청하되 개념형·객관식·코드 기반 문제를 섞고, 한 번에 한 문제씩 내며 답을 시도하기 전에는 정답을 공개하지 말라고 지시한다. 틀리면 이유와 추가 예시를 요청하고, 끝나면 전체 성과 평가와 복습할 개념을 뽑게 한다. 만족스러우면 주제 전체를 완료 처리하고 Strings, Stacks, Queues, Trees, Graphs에 같은 절차를 반복한다.</p>"
+      },
+      "box3": {
+            "title": "3 · LeetCode 실전, 디버깅, 모의 면접",
+            "html": "<p>ChatGPT 안에서의 개념 학습과 몇 문제 풀이는 시작일 뿐이며, 면접을 진지하게 준비한다면 <b>LeetCode</b> 같은 전용 플랫폼에서 연습하라고 권한다(무료 계정으로 충분). 한 주제를 끝내면 '이 주제에서 가장 중요하고 자주 출제되는 LeetCode 문제를 Easy / Medium / Hard로 나누고, 면접에 유용한 문제를 우선하며, 각 문제가 어떤 개념을 연습시키는지 설명하라'고 요청한다. Easy부터 시작해 난이도를 올리고, <b>문제는 반드시 직접 먼저 풀어 제출</b>한다.</p><ul><li><b>디버깅 방식</b>: 테스트 케이스가 실패하면 정답을 바로 묻지 않는다. <b>자신의 코드, 에러 메시지, 실패한 테스트 케이스</b>를 붙여 넣고 올바른 풀이로 가는 길을 안내해 달라고 한다.</li><li><b>활용 상황</b>: Time Limit Exceeded, 샘플 입력은 통과하지만 숨은 테스트 케이스에서 실패, runtime/syntax 에러, Python 문법 문제.</li><li><b>Accepted 이후</b>: 통과한 풀이의 시간·공간 복잡도 분석과 더 최적인 접근이 있는지를 묻는다.</li><li><b>금지 사항</b>: 정답 코드를 그대로 복사하지 않는다. 실수를 이해하고 직접 고쳐 다시 제출한다.</li></ul><p>충분한 주제와 문제를 소화한 뒤에는 <b>모의 면접</b>으로 넘어간다. 프롬프트는 '소프트웨어 개발자 직무의 기술 면접관으로 행동하라. 내가 완료한 주제를 기반으로 DSA 모의 면접을 진행하고, 풀이를 공개하지 말고, 내 접근 방식·코드·시간/공간 복잡도를 평가해 피드백을 달라'이다. 이후 난이도를 점차 올리고 목표 직무나 회사에 맞춘 문제로 확장한다.</p><p>영상의 결론은 분명하다. ChatGPT를 풀이를 얻는 지름길로 쓰지 말고 개념 이해와 논리 개선, 독립적인 문제 해결력을 키우는 데 써야 한다. 목표는 프롬프팅을 잘하는 것이 아니라 DSA를 잘하는 것이며, 성패는 로드맵을 따라 꾸준히 연습하는 <b>일관성</b>에 달려 있다. 영상은 방법론 소개 중심이며 학습 효과를 뒷받침하는 정량 데이터는 제시하지 않는다.</p>"
+      },
+      "en": {
+            "title": "ChatGPT as a Personal DSA Mentor: From Roadmap Design to LeetCode Debugging and Mock Interviews",
+            "subtitle": "A prompt loop running from roadmap to subtopic breakdown, sequential learning, quiz validation, LeetCode practice and mock interviews, with progress tracked in a document outside the chat.",
+            "moduleTag": "LLM-GUIDED LEARNING LOOP",
+            "takeaway": "Use ChatGPT as a mentor that drives a repeated cycle of breakdown, explanation, validation and feedback, not as an answer machine; keep progress state in an external document and always attempt problems yourself first. The goal is to get good at DSA, not at prompting.",
+            "box1": {
+                  "title": "1 · Roadmap Design and Externalized Progress State",
+                  "html": "<p>The video starts from a complete beginner who does not know where to begin with DSA. The first step is to ask ChatGPT for a <b>roadmap that states your level explicitly</b>. The prompt sets the premise (complete DSA beginner, knows basic Python, no prior knowledge) and asks for topics arranged in the correct learning sequence, from fundamentals to the advanced concepts needed for technical interviews. The output lists Time &amp; Space Complexity, Arrays, Strings, Linked List, Stacks, Queues, Searching/Sorting and so on, in order.</p><p>The problem is that this draft ignores <b>how much time the learner actually has</b>. A second prompt adds the constraint. The video's example is <b>one hour a day, five days a week</b>: split the roadmap into weeks, say what to learn each day and how much time goes to concepts, coding practice and revision, and keep the schedule realistic for a beginner.</p><ul><li><b>Sequence matters</b>: DSA is interconnected, so weak fundamentals in Arrays, Strings and Linked List make Trees and Graphs much harder. Do not start several topics at once.</li><li><b>Save the roadmap outside the chat</b>: copy the full roadmap into Google Docs, Excel or Notion and create a section (tab) per topic.</li><li><b>Mark completion</b>: mark each concept or topic as done so you can see what is finished, pending and due for revision.</li></ul><p>The point is to <b>not depend on ChatGPT conversation history for progress tracking</b>. The conversation is the learning tool; the source of truth for state is a document the learner owns.</p>"
+            },
+            "box2": {
+                  "title": "2 · Subtopic Breakdown → Sequential Learning → Quiz Validation Loop",
+                  "html": "<p>Do not ask for a whole topic in one response. First ask: <b>'Before teaching me, give me the complete list of subtopics under this topic, in the correct sequence, assuming I'm a beginner and without skipping important fundamentals.'</b> For Time &amp; Space Complexity this yields an introduction, understanding time complexity, Big-O notation, constant time, linear time and so on. Paste the list into the matching section of the tracking document and use it as a checklist.</p><p>Then work through the subtopics one at a time. The first prompt is 'explain the first subtopic in detail with simple real-life examples, then explain why it matters in DSA; assume I have no prior knowledge', and later ones are 'now explain the next subtopic, continuing where we left off, with simple Python examples'. <b>Repeat the 'no prior knowledge' line every time</b>. Do not keep typing 'next' without understanding; when stuck, ask for a simpler example or a code comparison, finish the subtopic properly, then mark it done in the document.</p><table class=\"matrix-table\"><tr><th>Stage</th><th>Prompt core</th><th>Output</th></tr><tr><td>Breakdown</td><td>List the subtopics in order before teaching</td><td>Per-topic checklist</td></tr><tr><td>Learning</td><td>Real-life examples + Python examples, assume no prior knowledge</td><td>Subtopic-level understanding</td></tr><tr><td>Validation</td><td>10 questions, easy → intermediate → difficult, one at a time, answers withheld</td><td>Understanding check</td></tr><tr><td>Reinforcement</td><td>Explain wrong answers + another example, extra questions on weak subtopics</td><td>Revision list</td></tr></table><p>Finishing every subtopic does not mean moving on immediately. Ask for a <b>10-question test</b> mixing conceptual, multiple-choice and code-based questions, asked one at a time, with the answer withheld until you attempt it. For a wrong answer, ask why and request another example; at the end, have it evaluate overall performance and name the concepts to revise. Once satisfied, mark the whole topic complete and repeat the same process for Strings, Stacks, Queues, Trees and Graphs.</p>"
+            },
+            "box3": {
+                  "title": "3 · LeetCode Practice, Debugging and Mock Interviews",
+                  "html": "<p>Concept learning and a few practice questions inside ChatGPT are only a start; for serious interview preparation the video recommends a dedicated platform such as <b>LeetCode</b> (a free account is enough). After finishing a topic, ask: 'suggest the most important and frequently asked LeetCode problems for this topic, split into Easy / Medium / Hard, prioritize those useful for interviews, and explain which concept each problem practices.' Start with Easy and raise the difficulty, and <b>always solve and submit the problem yourself first</b>.</p><ul><li><b>Debugging approach</b>: when test cases fail, do not ask for the answer straight away. Paste <b>your code, the error message and the failed test case</b> and ask to be guided toward the correct solution.</li><li><b>Where it helps</b>: Time Limit Exceeded, passing the sample input but failing hidden test cases, runtime or syntax errors, and Python syntax trouble.</li><li><b>After Accepted</b>: ask for a time and space complexity analysis of your solution and whether a more optimal approach exists.</li><li><b>Not allowed</b>: do not blindly copy the correct code. Understand the mistake, fix it yourself and resubmit.</li></ul><p>After covering enough topics and problems, move to <b>mock interviews</b>. The prompt is: 'act as a technical interviewer for a software developer position; conduct a DSA mock interview based on the topics I have completed; don't reveal the solution; evaluate my approach, code and time/space complexity and give me feedback.' Then raise the difficulty gradually and extend to questions aimed at your target roles or companies.</p><p>The conclusion is clear. Do not use ChatGPT as a shortcut to solutions; use it to understand concepts, improve your logic and build independent problem-solving ability. The goal is to be good at DSA, not at prompting, and success depends on <b>consistency</b> in following the roadmap and practicing. The video is a method walkthrough and offers no quantitative data on learning outcomes.</p>"
+            }
+      },
+      "addedDate": "2026-12-29"
+},
+
+    {
       "id": "factory-workstreams-agent-swarm-cloud-local-2026",
       "categoryId": "multi-agent",
       "moduleTag": "AGENT SWARM HARNESS · CLOUD & LOCAL",
