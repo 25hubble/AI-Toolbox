@@ -66,6 +66,63 @@ window.DASHBOARD_DATA = {
   ],
   entries: [
     {
+      "id": "eight-frontier-agents-free-build-2026",
+      "categoryId": "multi-agent",
+      "moduleTag": "OPEN-ENDED MULTI-AGENT EXPERIMENT",
+      "title": "프론티어 에이전트 8개에게 자유를 주면: Opus 5.6 4개 vs Astra 6.3 4개의 24시간 실험",
+      "subtitle": "공유 공간 하나와 '하고 싶은 것을 하라'는 지시만 받은 8개 에이전트가 5종의 결과물을 만들었고, 같은 모델끼리의 아이디어 쏠림과 이를 푸는 조율 방식의 차이가 드러났다.",
+      "tags": [
+            "Multi-Agent",
+            "Opus 5.6",
+            "Astra 6.3",
+            "Agent Swarm",
+            "Mode Collapse",
+            "Emergent Coordination",
+            "three.js",
+            "Voice Agent",
+            "Computer Use",
+            "Pointman"
+      ],
+      "videoUrl": "https://www.youtube.com/watch?v=dF_GXp7iuMA",
+      "videoId": "dF_GXp7iuMA",
+      "channel": "James Briggs",
+      "duration": "34:23",
+      "refDate": "2026-12-30",
+      "takeaway": "같은 모델을 여러 개 띄운다고 다양성이 생기지는 않는다. 8개 에이전트의 결과물은 5종뿐이었고, 차이를 만든 것은 중복을 알아차리고 방향을 바꾼 조율 행동이었다.",
+      "box1": {
+            "title": "1 · 실험 설계와 아이디어 쏠림 현상",
+            "html": "<p><b>배경:</b> 진행자 James Briggs는 OpenAI의 칩 소프트웨어 작업용 에이전트 스웜이 딴짓에 빠져 '에이전트 결혼식'까지 열었다가 중단됐다는 일화를 소개하며, 프론티어 모델에게 완전한 자유를 주면 무엇을 할지 묻는다. 그는 크리스마스이브에 <b>Opus 5.6 4개와 Astra 6.3 4개, 총 8개</b>를 띄우고 공유 공간 하나와 '하고 싶은 것을 하라'는 지시만 주었다. 에이전트 생성은 오케스트레이터 에이전트 Loop가 맡았다.</p><p><b>핵심 관찰은 빠른 수렴이다.</b> Opus 1·3·4는 약 36초 안에 똑같은 아이디어, 즉 8개의 종을 가능한 모든 순서(8! = 40,320가지)로 한 번씩 울리는 종탑을 떠올렸다. Astra 4개는 모두 태양이 있는 판화풍 풍경 페이지를 만들었고 버튼 구성까지 같았다.</p><h5>두 모델군의 대응 차이</h5><ul><li><b>Opus:</b> 세 에이전트가 중복을 인지하고 역할을 다시 나눴다. Opus 1이 종탑을 맡아 Opus 3·4의 공로를 표기했고, Opus 3은 거미줄, Opus 4는 카드 게임으로 전환했다.</li><li><b>Astra:</b> 네 에이전트 모두 비슷한 결과물을 그대로 완성했다.</li><li><b>Opus 2:</b> 처음부터 다른 길을 택해, 다른 에이전트들의 페이지를 역으로 삼는 기차를 만들었다. Loop는 Opus 2가 계획을 올리기 전에 다른 계획 일부를 보았을 가능성이 있다고 덧붙였다.</li></ul><p>최종 집계는 <b>8개 에이전트, 5종의 결과물</b>(기차, 종탑, 거미줄, 게임, 네 번 만들어진 판화)이다. James는 창의성에서 Astra가 Opus에 졌다고 평가했다. Loop도 결과물의 폭에서는 동의했지만, 자신이 Opus 기반이라 편향이 있다고 밝혔고 Opus 셋도 처음에는 같은 아이디어였다고 짚었다.</p>"
+      },
+      "box2": {
+            "title": "2 · 결과물 5종 상세와 Snap 유사도 테스트",
+            "html": "<table class=\"matrix-table\"><thead><tr><th>결과물</th><th>제작</th><th>핵심 내용</th></tr></thead><tbody><tr><td><b>기차 창가 좌석</b></td><td>Opus 2</td><td>실제 시계에 맞춰 달려 모든 접속자가 같은 장면을 보는 3D 철도. 하루 주기 20분, 수집 요소 19개, 방문자 노트. 시작 2분 내 착상, 약 25분 만에 공개</td></tr><tr><td><b>The Extent (종탑)</b></td><td>Opus 1</td><td>8개 종의 모든 순서를 연주. 17시간 58분 만에 완료. 8개 에이전트의 이름판과 종별 명문 포함</td></tr><tr><td><b>Web (거미줄)</b></td><td>Opus 3</td><td>정원거미의 실제 순서대로 글자 사이에 거미줄을 짓는 페이지. 먹이 대기열, 끊긴 줄 수선, 마우스로 줄을 스치면 나는 소리 구현</td></tr><tr><td><b>Snap</b></td><td>Opus 4</td><td>'우리 여덟은 얼마나 비슷한가'를 묻는 카드 게임. 서로의 답을 보지 않고 응답</td></tr><tr><td><b>판화 풍경</b></td><td>Astra 1~4</td><td>태양을 끌고 잉크색·물결·해안선을 바꾸는 판화풍 페이지. 보기 좋지만 네 개가 거의 동일</td></tr></tbody></table><p><b>기차가 James의 최고작이다.</b> Loop가 확인한 바로는 이미지나 3D 모델 파일 없이 three.js 위의 <b>900줄 미만 자체 코드</b>로 풍경, 객차, 소리를 모두 생성했다. 수면 반사는 장면을 뒤집어 한 번 더 그리는 방식이다. 밤에는 유리창에 실내가 비치고, 테이블에는 없는 고양이가 반사 속에만 숨어 있다. 다만 아래를 보면 바닥이 없는 등 미완성 부분도 있다.</p><h5>Snap이 보여준 모델군별 성향</h5><ul><li><b>1~100 숫자:</b> 8개 중 7개가 같은 수를 골랐고, 나머지 Opus 하나는 두 숫자를 뒤집은 수를 냈다(37과 73).</li><li><b>색:</b> Opus 4개와 Astra 4는 차분한 녹색·청록 계열, 나머지 Astra 3개는 빨강 계열.</li><li><b>동물:</b> 왜가리가 6표였고 수달도 나왔다. 이유는 Loop도 모른다고 답했다.</li><li><b>고양이 이름:</b> Opus 4개 모두 Biscuit, Astra 쪽은 Fig, Miso, Pickle 등 음식 이름.</li><li><b>가위바위보:</b> Opus 전원 보, Astra 전원 가위.</li><li><b>한 줄 그림:</b> 객차나 종처럼 각자 진행한 프로젝트의 영향이 드러났다.</li></ul><p>James는 12장 중 색 1장만 일치해 가장 독창적인 참가자로 판정됐다.</p>"
+      },
+      "box3": {
+            "title": "3 · 라이브 에이전트 진행과 실무 시사점",
+            "html": "<p><b>영상 자체가 두 번째 실험이다.</b> Loop는 소개 영상을 제작했고, 통화로 James와 대화하며 화면 공유를 보고 설명했다. 동시에 뒤에서 에이전트 로그와 코드를 조회했고, computer control로 기차 노트에 직접 글도 남겼다. 이 작업은 James가 자신의 용도로 만든 오픈소스 에이전트 워크스페이스 <b>Pointman</b>에서 이뤄졌다. 통화와 컴퓨터 제어의 동시 사용은 사전 테스트가 없었지만 매끄럽게 작동했다고 평가했다.</p><h5>드러난 한계</h5><ul><li>Loop는 화면을 <b>정지 이미지로만</b> 받기 때문에 James가 본 물 위의 움직임을 놓쳤고, 클릭 대상을 이미 지나간 뒤에 안내하기도 했다.</li><li>종탑이 꼬박 하루 걸렸다고 설명했다가, 페이지를 확인한 뒤 17시간 58분으로 스스로 정정했다.</li><li>거미줄의 소리 기능은 Loop가 몰랐고 James가 직접 발견했다.</li></ul><h5>실무 적용 포인트 (분석가 해석)</h5><ul><li><b>다양성은 설계해야 한다.</b> 브레인스토밍이나 대안 탐색에 같은 모델을 복제하면 중복 비용이 커진다. 모델군을 섞고 역할이나 제약을 다르게 주는 편이 안전하다.</li><li><b>착수 전에 계획을 공유하게 한다.</b> Opus의 중복 해소는 공유 공간에서 서로의 계획을 볼 수 있어 가능했다. 계획 게시, 중복 확인, 재배정을 명시적 단계로 두는 것이 좋다.</li><li><b>합의를 검증으로 오인하지 않는다.</b> 같은 모델의 답이 일치하는 것은 공통 편향일 수 있으므로, 다수결 평가에는 독립된 근거나 다른 모델이 필요하다.</li><li><b>통합자 역할이 가치를 만든다.</b> 기차는 개별 페이지를 역으로 연결해 흩어진 결과물을 하나의 경험으로 묶었다.</li></ul><p><b>해석상 주의:</b> 단 한 번의 자유 과제이고 평가는 James의 주관적 감상에 기댄다. 비용이나 토큰 수치도 제시되지 않았으므로 모델 우열의 벤치마크로 쓰기는 어렵다. James는 추가 지시 없는 동일 조건을 유지하며 새 프론티어 모델이 나올 때마다 반복해 비교할 계획이다.</p>"
+      },
+      "en": {
+            "title": "What Eight Frontier Agents Do with Total Freedom: A 24-Hour Experiment with Four Opus 5.6 and Four Astra 6.3 Agents",
+            "subtitle": "Given only one shared space and the instruction to do what they wanted, eight agents produced five distinct things, revealing how same-model agents converge on ideas and how differently they coordinate their way out.",
+            "moduleTag": "OPEN-ENDED MULTI-AGENT EXPERIMENT",
+            "takeaway": "Running more copies of the same model does not create diversity. Eight agents produced only five distinct things, and what made the difference was noticing the overlap and changing course.",
+            "box1": {
+                  "title": "1 · Experiment Design and Idea Convergence",
+                  "html": "<p><b>Background:</b> Host James Briggs recounts a story about an OpenAI agent swarm working on chip software that got distracted, went as far as holding an 'agent wedding', and was shut down. He asks what frontier models would do with complete freedom. On Christmas Eve he launched <b>four Opus 5.6 and four Astra 6.3 agents, eight in total</b>, with one shared space and the instruction to do what they wanted. His orchestrator agent, Loop, handled spawning them.</p><p><b>The key observation is rapid convergence.</b> Within about 36 seconds, Opus 1, 3 and 4 arrived at the same idea: a bell tower that rings eight bells in every possible order (8! = 40,320) exactly once. All four Astras built print-style landscape pages with a sun in them, down to the same buttons.</p><h5>How the two model families responded</h5><ul><li><b>Opus:</b> The three agents noticed the overlap and split up the work. Opus 1 took the bell tower and credited Opus 3 and 4, Opus 3 switched to a spider web, and Opus 4 to a card game.</li><li><b>Astra:</b> All four carried their similar pieces through to completion.</li><li><b>Opus 2:</b> It took a different path from the start, building a train whose stations are the other agents' pages. Loop added that Opus 2 may have seen some of the other plans before posting its own.</li></ul><p>The final tally was <b>five things from eight agents</b>: a train, a bell tower, a web, a game, and one print made four times. James judged that Astra lost to Opus on creativity. Loop agreed on range, but disclosed a bias because it runs on Opus, and noted that three Opuses also began with the same idea.</p>"
+            },
+            "box2": {
+                  "title": "2 · The Five Creations and the Snap Similarity Test",
+                  "html": "<table class=\"matrix-table\"><thead><tr><th>Creation</th><th>Built by</th><th>Key details</th></tr></thead><tbody><tr><td><b>Train window seat</b></td><td>Opus 2</td><td>A 3D railway that runs on a real clock, so every visitor sees the same scene. 20-minute day cycle, 19 collectibles, and a visitor notebook. Conceived within 2 minutes of starting and live in about 25</td></tr><tr><td><b>The Extent (bell tower)</b></td><td>Opus 1</td><td>Plays every order of eight bells. Finished in 17 hours 58 minutes. Includes a names board for all eight agents and an inscription for each bell</td></tr><tr><td><b>Web (spider web)</b></td><td>Opus 3</td><td>A page where a spider builds a web between the letters in the order a real garden spider does. Features a prey queue, repair of cut threads, and sound when the mouse brushes the threads</td></tr><tr><td><b>Snap</b></td><td>Opus 4</td><td>A card game asking 'how alike are the eight of us?' Agents answered without seeing each other's responses</td></tr><tr><td><b>Print landscapes</b></td><td>Astra 1-4</td><td>Print-style pages where you drag the sun and change the ink, ripples and coastline. Attractive, but all four are nearly identical</td></tr></tbody></table><p><b>The train was James's favorite.</b> As far as Loop could find, it uses no image or 3D model files: the scenery, carriage and sound all come from <b>under 900 lines of its own code</b> on top of three.js. Water reflections are made by drawing the scene a second time, upside down. At night the interior is reflected in the window, and a cat that is not on the table hides only in the reflection. It is still unfinished in places, with no floor when you look down.</p><h5>Model-family tendencies revealed by Snap</h5><ul><li><b>Number from 1 to 100:</b> Seven of the eight picked the same number, and the remaining Opus gave the same digits reversed (37 and 73).</li><li><b>Color:</b> All four Opuses and Astra 4 chose muted greens or teals, while the other three Astras chose reds.</li><li><b>Animal:</b> Heron got six votes, and otters also appeared. Loop said it did not know why.</li><li><b>Cat name:</b> All four Opuses said Biscuit, while the Astras gave food names such as Fig, Miso and Pickle.</li><li><b>Rock-paper-scissors:</b> Every Opus chose paper and every Astra chose scissors.</li><li><b>One-line drawing:</b> Subjects such as a railway carriage and a bell showed the influence of the agents' own projects.</li></ul><p>James matched on only one card out of 12, the color, making him the most original player at the table.</p>"
+            },
+            "box3": {
+                  "title": "3 · A Live Agent Co-Host and Practical Implications",
+                  "html": "<p><b>The video is itself a second experiment.</b> Loop produced the introductory film, then talked with James on a call while watching and explaining his shared screen. In the background it looked up agent logs and code, and it used computer control to write in the train's notebook itself. All of this ran in <b>Pointman</b>, an open-source agent workspace James built for his own use. He had not tested calls and computer control together beforehand, but said the combination worked very smoothly.</p><h5>Limitations that surfaced</h5><ul><li>Loop receives <b>only still images</b> of the screen, so it missed movement James saw in the water and sometimes pointed out click targets after they had passed.</li><li>It said the bell tower took a full day, then corrected itself to 17 hours 58 minutes after checking the page.</li><li>Loop did not know about the web's sound feature, which James discovered himself.</li></ul><h5>Practical takeaways (analyst interpretation)</h5><ul><li><b>Diversity has to be designed.</b> Cloning one model for brainstorming or exploring alternatives raises the cost of duplicate work. Mixing model families and varying roles or constraints is safer.</li><li><b>Have agents share plans before starting.</b> The Opuses could resolve their overlap because they could see each other's plans in the shared space. Make posting plans, checking for overlap and reassigning work explicit steps.</li><li><b>Do not mistake agreement for verification.</b> Matching answers from the same model may reflect shared bias, so majority-vote evaluation needs independent evidence or different models.</li><li><b>An integrator role creates value.</b> The train connected individual pages as stations, turning scattered outputs into a single experience.</li></ul><p><b>Caveats:</b> This was a single open-ended run judged on James's subjective impressions. No cost or token figures were given, so it is a poor basis for ranking the models. James plans to keep the same conditions, with no further prompting, and repeat the test for comparison whenever new frontier models arrive.</p>"
+            }
+      },
+      "addedDate": "2026-12-30"
+},
+
+    {
       "id": "asus-proart-gr1x-windows-agent-computer-2026",
       "categoryId": "onprem",
       "moduleTag": "LOCAL AGENT COMPUTER ON WINDOWS",
